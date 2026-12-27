@@ -2,7 +2,7 @@
 
 **EXP-GC-01B · Exploratory.** Igor Marinelli proposed turning a single long wooden post directly in the sand, with a crossbar through it. The original capstan proposal comes from [Gabriel Correa Soares](README.md). This comparison leaves the anchored version intact. The support calculation is unreviewed and the design has no established working load.
 
-Open [the cutaway](../../web/capstan.html) locally or select **Sled → Try Igor’s buried capstan** in the [workshop](../../web/gc.html#haul). Run `node twin/gc/capstan/check.mjs` to check the static balances across all 240 slider combinations. To rebuild both views, run `cd twin && npm ci --ignore-scripts && node gc/build.js`. This also writes two standalone HTML files under `.local/work/gc/`. Keep them together to follow the links.
+Open [the cutaway](../../web/capstan.html) locally or select **Sled → Try Igor’s buried capstan** in the [workshop](../../web/gc.html#haul). Run `node twin/gc/capstan/check.mjs` to check the static balances across all 240 slider combinations. To compare trip times, try the separate [crew experiment](crew.md). To rebuild the workshop and both capstan views, run `cd twin && npm ci --ignore-scripts && node gc/build.js`. This also writes three standalone HTML files under `.local/work/gc/`. Keep them together to follow the links.
 
 ## Inputs and result
 

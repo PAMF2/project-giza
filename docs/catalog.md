@@ -778,7 +778,7 @@ A reconstruction of ancient waterways and access to the site. Navigation conditi
 
 [Evidence register](../research/evidence.json) · EVD-025
 
-Related work · [competition/register.py](../competition/register.py) · [docs/15-twin.md](../docs/15-twin.md) · [docs/sources.md](../docs/sources.md) · [expedition/brief.html](../expedition/brief.html) · [expedition/brief.py](../expedition/brief.py) · [research/evidence.json](../research/evidence.json) · [twin/model.js](../twin/model.js)
+Related work · [competition/register.py](../competition/register.py) · [docs/15-twin.md](../docs/15-twin.md) · [docs/sources.md](../docs/sources.md) · [expedition/brief.html](../expedition/brief.html) · [expedition/brief.py](../expedition/brief.py) · [experiments/gc/crew.md](../experiments/gc/crew.md) · [research/evidence.json](../research/evidence.json) · [twin/model.js](../twin/model.js)
 
 ### Sliding friction on wet and dry sand
 
