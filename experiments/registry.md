@@ -100,6 +100,7 @@ Open experiments outside the blind rounds. [Methods, inputs, controls, resource 
 
 - EXP-GC-01 compares direct haul with a drum, surface friction, slope and rope buildup.
 - [EXP-GC-01B](gc/capstan.md) compares rope heights and burial depths for Igor Marinelli’s rotating post in sand. It calculates required support. Soil capacity remains unknown.
+- [EXP-GC-01C](gc/crew.md) compares trip time and person-hours for different crews, positions, grades and rest schedules on two hypothetical land routes.
 - EXP-GC-02 tests the paired lift and communication delays. Tipping and fixed-frame checks against 203 northeast rises are separate comparisons.
 - EXP-GC-03 calculates effort and sling demand for eight levers on the compact granite frame. No horizontal movement is credited.
 - EXP-GC-04 tests small piles and repeated terraces at the full 230.3 × 146.6 m scale using 203 northeast rises and a separately estimated summit. It also counts quarry interfaces. Fracture and access remain untested.

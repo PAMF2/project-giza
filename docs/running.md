@@ -13,6 +13,12 @@ Open http://127.0.0.1:8714/ in a browser. The first command compares the analyti
 
 Visit `/interior.html` for EXP-003B or follow the 3D interior link. The 3D page also works directly in a browser without a server.
 
+## Hauling crews
+
+Open `/crew.html` or choose **Sled → Compare hauling crews** in `/gc.html`. The [crew experiment](../experiments/gc/crew.md) compares time and labor for a 2.5 t stone. Switch between **Plain language** and **Technical** without resetting the inputs. The 3D view uses WebGL 2 and falls back to a 2D diagram.
+
+Run `cd twin && npm ci --ignore-scripts && npm run test:gc && node gc/build.js` from the repository root. The build updates the web bundles and writes standalone copies of `GC-Workshop.html`, `capstan.html` and `crew.html` under `.local/work/gc/`. Keep those files together for offline navigation.
+
 ## Digital twin & beam laboratory
 
 Open `web/twin.html` in a WebGL 2 browser, or use `/twin.html` on the server above. The bundle includes Three.js (see [license](../twin/THREE-LICENSE.txt)); it makes no third-party requests to render. A local server gives browser storage a stable origin. The `#beams`, `#site` and `#ramp` URL fragments open specific scenes.
