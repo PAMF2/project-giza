@@ -116,3 +116,7 @@ Documentary analysis of Papyrus Jarf B, days 26–27, with an investigation boar
 ## Muon ramp search: open internal spiral in published images (issue #22)
 
 [Report](muon-ramp-search/README.md) · in `experiments/muon-ramp-search`, run `fetch.py`, then `step2.py`, `scan.py` and `summary.py` (numpy, scipy, pymupdf). Reads the relative muon yield from Fig. 3 of Morishima et al. 2017 and fits open tunnels behind the faces. No significant excess. Within the model, an open spiral of 2.0 × 2.5 m or larger that climbs to about 90 m or higher is ruled out. Spirals that stop at 70 to 75 m, short tunnels and filled ramps are not. The known Big Void appears at 0.41 to 0.49 of a gallery-sized void, an unresolved check. Provisional, needs review by a physicist; maintainer to assign registry ID.
+
+## Gabriel's tools on the hauling lane (issue #14)
+
+[Report](lane-tools/README.md) · `python3 experiments/lane-tools/compare.py --check` (stdlib, seeded). Compares drums in series, paired levers and small pyramids first, all credited to Gabriel Correa Soares, with eight alternating crews at equal workforce. Drums tie at a one-minute reset and fall behind at two. The reset time is not measured. Provisional, needs human review; maintainer to assign registry ID.
