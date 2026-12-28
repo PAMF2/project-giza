@@ -25,3 +25,12 @@ jobs:
         run: |
           if [ -z "$BASE" ]; then BASE=$(git rev-parse HEAD^); fi
           "$RUNNER_TEMP/community/bin/python" -I .github/community.py "$BASE"
+  sitemap:
+    name: Public pages and sitemap
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 scripts/sitemap.py --check
