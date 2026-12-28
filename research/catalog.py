@@ -88,7 +88,8 @@ def build(base=None):
                "teams/", "competition/", "native/", "twin/", "web/")
     for path in files:
         if path in (CATALOG, "docs/catalog.md", "research/catalog.py",
-                    "web/sources.html", "twin/package-lock.json", "twin/package.json",
+                    "web/sources.html", "web/robots.txt", "web/sitemap.xml",
+                    "twin/package-lock.json", "twin/package.json",
                     "twin/THREE-LICENSE.txt", "research/test_catalog.py"):
             continue
         if Path(path).name.startswith("."):

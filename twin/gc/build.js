@@ -6,6 +6,7 @@ const root=here+'../../';
 const license=readFileSync(root+'twin/THREE-LICENSE.txt','utf8');
 await build({entryPoints:[here+'capstan/main.js'],supported:{'template-literal':false},bundle:true,minify:true,legalComments:'inline',outfile:root+'web/capstan.js',banner:{js:'/*! '+license+' */'}});
 await build({entryPoints:[here+'app.js'],bundle:true,minify:true,legalComments:'inline',outfile:root+'web/gc.js',banner:{js:'/*! '+license+' */'}});
+await build({entryPoints:[here+'crew/app.js'],supported:{'template-literal':false},bundle:true,minify:true,legalComments:'inline',outfile:root+'web/crew.js',banner:{js:'/*! '+license+' */'}});
 const js=readFileSync(root+'web/gc.js','utf8').replace(/<\/script/gi,'<\\/script');
 const html=readFileSync(root+'web/gc.html','utf8');
 const capstan=readFileSync(root+'web/capstan.html','utf8').replace('./gc.html#haul','./GC-Workshop.html#haul');
@@ -13,3 +14,6 @@ const capstanJS=readFileSync(root+'web/capstan.js','utf8').replace(/<\/script/gi
 mkdirSync(root+'.local/work/gc/',{recursive:true});
 writeFileSync(root+'.local/work/gc/GC-Workshop.html',html.replace('<script src="./gc.js"></script>',()=>'<script>'+js+'</script>'));
 writeFileSync(root+'.local/work/gc/capstan.html',capstan.replace('<script src="./capstan.js"></script>',()=>'<script>'+capstanJS+'</script>'));
+const crew=readFileSync(root+'web/crew.html','utf8').replaceAll('./gc.html#haul','./GC-Workshop.html#haul');
+const crewJS=readFileSync(root+'web/crew.js','utf8').replace(/<\/script/gi,'<\\/script');
+writeFileSync(root+'.local/work/gc/crew.html',crew.replace('<script src="./crew.js"></script>',()=>'<script>'+crewJS+'</script>'));

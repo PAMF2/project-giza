@@ -4,6 +4,8 @@ In [his book](https://www.amazon.co.uk/dp/B0GF1WMPGM) (ASIN B0GF1WMPGM), **Gabri
 
 [Igor Marinelli’s buried capstan](capstan.md) tests the loads on a rotating wooden post set directly in sand. Open **Sled** and choose **Try Igor’s buried capstan** to explore the cutaway.
 
+Choose **Sled → Compare hauling crews** to see [when an extra pair speeds up a haul](crew.md). Adjust the crew, their positions and their breaks in plain language or in physical units.
+
 ## Small pyramids first
 
 Gabriel proposes that builders stacked bricks in small stepped piles and applied the same pattern to limestone at Khufu. In his proposed sequence, teams build neighboring piles, fill the lanes to a common level, then repeat on a smaller footprint above. Both the brick storage practice and its connection to Khufu remain hypotheses.
