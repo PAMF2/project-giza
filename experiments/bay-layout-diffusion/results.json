@@ -1,0 +1,290 @@
+[
+ {
+  "bays": 3,
+  "rule": "loaded-priority",
+  "equal spacing": 25,
+  "best in the training set": 34,
+  "random": [
+   34,
+   34,
+   35
+  ],
+  "cross-entropy": [
+   36,
+   36,
+   35
+  ],
+  "diffusion": [
+   0,
+   0,
+   0
+  ],
+  "diffusion, mean of samples": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "random, mean": [
+   24.575,
+   24.6825,
+   24.8475
+  ],
+  "diffusion, share valid": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "bays": 3,
+  "rule": "alternating",
+  "equal spacing": 34,
+  "best in the training set": 42,
+  "random": [
+   39,
+   34,
+   38
+  ],
+  "cross-entropy": [
+   42,
+   41,
+   42
+  ],
+  "diffusion": [
+   32,
+   33,
+   27
+  ],
+  "diffusion, mean of samples": [
+   29.2275,
+   30.3225,
+   24.9875
+  ],
+  "random, mean": [
+   20.645,
+   20.3725,
+   20.7575
+  ],
+  "diffusion, share valid": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "bays": 4,
+  "rule": "loaded-priority",
+  "equal spacing": 30,
+  "best in the training set": 40,
+  "random": [
+   39,
+   38,
+   36
+  ],
+  "cross-entropy": [
+   40,
+   40,
+   40
+  ],
+  "diffusion": [
+   0,
+   0,
+   0
+  ],
+  "diffusion, mean of samples": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "random, mean": [
+   27.9525,
+   27.375,
+   27.8025
+  ],
+  "diffusion, share valid": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "bays": 4,
+  "rule": "alternating",
+  "equal spacing": 42,
+  "best in the training set": 45,
+  "random": [
+   41,
+   42,
+   44
+  ],
+  "cross-entropy": [
+   45,
+   46,
+   45
+  ],
+  "diffusion": [
+   42,
+   44,
+   41
+  ],
+  "diffusion, mean of samples": [
+   34.8475,
+   41.4225,
+   34.24
+  ],
+  "random, mean": [
+   23.8625,
+   24.0125,
+   23.72
+  ],
+  "diffusion, share valid": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "bays": 5,
+  "rule": "loaded-priority",
+  "equal spacing": 32,
+  "best in the training set": 41,
+  "random": [
+   40,
+   39,
+   40
+  ],
+  "cross-entropy": [
+   42,
+   42,
+   42
+  ],
+  "diffusion": [
+   0,
+   0,
+   0
+  ],
+  "diffusion, mean of samples": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "random, mean": [
+   30.8875,
+   30.8225,
+   30.7425
+  ],
+  "diffusion, share valid": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "bays": 5,
+  "rule": "alternating",
+  "equal spacing": 47,
+  "best in the training set": 46,
+  "random": [
+   47,
+   46,
+   46
+  ],
+  "cross-entropy": [
+   47,
+   49,
+   49
+  ],
+  "diffusion": [
+   48,
+   47,
+   47
+  ],
+  "diffusion, mean of samples": [
+   43.4525,
+   37.7725,
+   39.135
+  ],
+  "random, mean": [
+   27.23,
+   27.1225,
+   27.235
+  ],
+  "diffusion, share valid": [
+   1.0,
+   1.0,
+   0.98
+  ]
+ },
+ {
+  "bays": 6,
+  "rule": "loaded-priority",
+  "equal spacing": 39,
+  "best in the training set": 42,
+  "random": [
+   41,
+   42,
+   42
+  ],
+  "cross-entropy": [
+   43,
+   42,
+   42
+  ],
+  "diffusion": [
+   0,
+   0,
+   0
+  ],
+  "diffusion, mean of samples": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "random, mean": [
+   33.5575,
+   33.5675,
+   33.685
+  ],
+  "diffusion, share valid": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "bays": 6,
+  "rule": "alternating",
+  "equal spacing": 50,
+  "best in the training set": 48,
+  "random": [
+   46,
+   46,
+   48
+  ],
+  "cross-entropy": [
+   51,
+   49,
+   50
+  ],
+  "diffusion": [
+   48,
+   47,
+   47
+  ],
+  "diffusion, mean of samples": [
+   40.9975,
+   35.5275,
+   40.8125
+  ],
+  "random, mean": [
+   30.4625,
+   30.2025,
+   30.1
+  ],
+  "diffusion, share valid": [
+   0.9825,
+   0.84,
+   0.955
+  ]
+ }
+]

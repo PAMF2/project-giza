@@ -117,6 +117,10 @@ Documentary analysis of Papyrus Jarf B, days 26–27, with an investigation boar
 
 [Report](muon-ramp-search/README.md) · in `experiments/muon-ramp-search`, run `fetch.py`, then `step2.py`, `scan.py` and `summary.py` (numpy, scipy, pymupdf). Reads the relative muon yield from Fig. 3 of Morishima et al. 2017 and fits open tunnels behind the faces. No significant excess. Within the model, an open spiral of 2.0 × 2.5 m or larger that climbs to about 90 m or higher is ruled out. Spirals that stop at 70 to 75 m, short tunnels and filled ramps are not. The known Big Void appears at 0.41 to 0.49 of a gallery-sized void, an unresolved check. Provisional, needs review by a physicist; maintainer to assign registry ID.
 
+## Bay layouts: a diffusion model against a plain search (issue #14)
+
+[Report](bay-layout-diffusion/README.md) · in `experiments/bay-layout-diffusion`, run `search.py train`, `search.py run`, `search.py more` and `figure.py` (numpy, PyTorch, matplotlib, seeded). Places 3 to 6 passing bays anywhere on the lane of the construction clock and scores each layout by the fewest loads delivered in four runs. By a rule fixed first, a diffusion model trained on 5,000 scored layouts did not beat both a random and a cross-entropy search in any of 8 cases. Whatever the method, with loaded crews first and 3 to 5 bays, layouts with a first bay near the base deliver 5 to 7 more loads than equal spacing in runs no search saw. Simulated only.
+
 ## Gabriel's tools on the hauling lane (issue #14)
 
 [Report](lane-tools/README.md) · `python3 experiments/lane-tools/compare.py --check` (stdlib, seeded). Compares drums in series, paired levers and small pyramids first, all credited to Gabriel Correa Soares, with eight alternating crews at equal workforce. Drums tie at a one-minute reset and fall behind at two. The reset time is not measured. Provisional, needs human review; maintainer to assign registry ID.
