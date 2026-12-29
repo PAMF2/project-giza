@@ -62,7 +62,7 @@ def citations(text):
     for url in re.findall(r"""https?://[^\s<>"'`\]\\){}|]+""", html.unescape(text)):
         url = url.rstrip(".,;:*!?")
         host = urlsplit(url).hostname
-        if host in ("github.com", "127.0.0.1", "localhost", "www.w3.org", "creativecommons.org",
+        if host in ("giza.ac", "tokens4humanity.com", "github.com", "127.0.0.1", "localhost", "www.w3.org", "creativecommons.org",
                     "www.apache.org", "opensource.org", "threejs.org", "nodejs.org"):
             continue
         yield url

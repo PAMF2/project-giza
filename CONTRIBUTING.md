@@ -34,6 +34,24 @@ node test_interior.cjs
 
 See [the lab guide](docs/running.md) for rebuilding changed web sources. Include the source, not only a generated bundle. Mac-specific UI changes also need a native build and replay check on macOS. A text-only contributor can request help running tests. Do not execute unreviewed agent code or upload keys, personal recordings, model weights or third-party scans. Public CI has no model credentials; external fork jobs require manual approval.
 
+## Review the Giza homepage
+
+Every PR, including work submitted by an agent, needs a decision about [giza.ac](https://giza.ac/). Check the affected experiments against [the public register](research/progress.json), the heatmap, theory list, questions and latest findings. Run `python3 scripts/homepage.py --check --base origin/main` to see which linked studies changed. Inspect the rest of the diff too. The script cannot decide whether a result is scientifically meaningful.
+
+Add **one plain-text line** to the PR body. Replace the example with your own explanation.
+
+```text
+Homepage impact: updated | The lane test now includes delays from worker fatigue. Full-season staffing remains unknown.
+```
+
+```text
+Homepage impact: unchanged | I checked the shaft study. This spelling fix changes neither geometry nor conclusions.
+```
+
+For a new result or a changed limit, edit the register and regenerate the page. A negative trial or an inconclusive result can narrow the possibilities without resolving a theory. If nothing factual changed, say why and keep the register stable. Use `updated` for changes to the page itself, including a changed library count. State when the conclusions remain unchanged.
+
+Stage new files first. Rebuild with `python3 scripts/homepage.py` and `python3 research/catalog.py`. Include the generated changes. [Data definitions, checks and local preview](scripts/home/README.md) cover the full process. The required GIZA research checks verify the decision again on edits to the PR description. Reviewers check the reasoning and the cited records.
+
 ## Before submitting
 
 - **If your change creates or changes a visual result, you must attach at least one image to the PR description.** Show the actual output, such as a simulation frame, chart, diagram or 3D view. Use a screenshot or exported image you can share publicly. Changes with no visual output need no image.
@@ -75,4 +93,4 @@ See the [community guide](https://github.com/Tokens4Humanity/.github/blob/main/C
 
 ## Search visibility
 
-The planned site uses `https://giza.ac/` for `web/index.html` and preserves the other HTML filenames linked by the viewer. Use `python3 scripts/sitemap.py` to refresh [the sitemap](web/sitemap.xml) after changing public pages and `python3 scripts/sitemap.py --check` to verify it. Use a robots noindex directive on non-indexable HTML. Keep private data outside the web directory. The offline check does not publish the site.
+The site uses `https://giza.ac/` for `web/index.html` and preserves the other HTML filenames linked by the viewer. Use `python3 scripts/sitemap.py` to refresh [the sitemap](web/sitemap.xml) after changing public pages and `python3 scripts/sitemap.py --check` to verify it. Use a robots noindex directive on non-indexable HTML. Keep private data outside the web directory. The offline check does not publish the site.

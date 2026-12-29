@@ -3,7 +3,7 @@
   const local = !!document.querySelector('.top .brand[href="/"]');
   const href = (key) =>
     ({
-      lift: local ? "/lift" : "./index.html",
+      lift: local ? "/lift" : "./lift.html",
       haul: local ? "/transport.html" : "./transport.html",
       inside: local ? "/interior" : "./interior.html",
       rock: local ? "/interior#experiment" : "./interior.html#experiment",

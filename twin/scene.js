@@ -36,6 +36,27 @@ export function build(onSelect) {
         renderer.domElement.clientHeight) /
       (2 * Math.PI);
   });
+  const canvas = renderer.domElement;
+  canvas.tabIndex = 0;
+  canvas.setAttribute("aria-label", "Khufu in 3D. Drag or use the arrow keys to orbit.");
+  canvas.addEventListener("keydown", (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || !controls.enabled) return;
+    const step = {
+      ArrowRight: [1, 0],
+      ArrowLeft: [-1, 0],
+      ArrowDown: [0, 1],
+      ArrowUp: [0, -1],
+    }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    // Match a 16 px drag. Three's theta and polar angle decrease as azimuth and elevation increase.
+    const delta = 16 * window.gizaDrag.rate(canvas);
+    const orbit = new T.Spherical().setFromVector3(cam.position.clone().sub(controls.target));
+    orbit.theta -= step[0] * delta;
+    orbit.phi = T.MathUtils.clamp(orbit.phi - step[1] * delta, controls.minPolarAngle, controls.maxPolarAngle);
+    cam.position.setFromSpherical(orbit.makeSafe()).add(controls.target);
+    controls.update();
+  });
   controls.enableDamping = false;
   controls.minZoom = 0.1;
   controls.maxZoom = 100;
@@ -208,6 +229,8 @@ export function build(onSelect) {
     328,
   );
   const skin = add("envelope", frustum(0, 0, 0, H, R, 0), 0xf5ce8a, 0.13);
+  // Draw the far side and base before the near faces of the translucent casing.
+  skin.material.forceSinglePass = false;
   skin.renderOrder = 3;
   feature(
     "courses",

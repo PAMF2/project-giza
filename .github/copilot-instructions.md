@@ -1,0 +1,1 @@
+Before every pull request, read [Giza’s research instructions](../research/AGENTS.md). Compare the change with the homepage, update any affected results and include the [homepage decision](../CONTRIBUTING.md#review-the-giza-homepage) in the PR body. Check this even for a negative result or a documentation change.

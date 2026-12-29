@@ -1,6 +1,6 @@
 # Run locally
 
-**Start with `web/arena.html` in your browser.** It reads all eight versioned designs, calculations and reviews from local files. The five guided labs work best on the local HTTP server below. Start the guided sequence at `/index.html` or use `/twin.html#lab` for the full 3D controls.
+**Start at the [Giza homepage](../web/index.html).** Select a map cell to inspect evidence or open an experiment. The [arena](../web/arena.html) reads all eight versioned designs, calculations and reviews from local files. The five guided labs work best on the local HTTP server below. Start the guided sequence at `/lift.html` or use `/twin.html#lab` for the full 3D controls.
 
 Python 3.12, standard library only. From the repository root:
 

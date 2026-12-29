@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
   pull_request:
+    types: [opened, reopened, synchronize, edited, ready_for_review]
     branches: [main]
   workflow_dispatch:
 permissions:
@@ -23,6 +24,15 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22.22.0'
+      - name: Check Giza research progress and the PR homepage decision
+        run: |
+          python3 -m unittest scripts.test_homepage
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            python3 scripts/homepage.py --check --pr-event "$GITHUB_EVENT_PATH"
+          else
+            python3 scripts/homepage.py --check
+          fi
+          python3 scripts/sitemap.py --check
       - name: Verify the document center and preserve earlier sources
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}

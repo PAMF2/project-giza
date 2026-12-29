@@ -1,0 +1,12 @@
+{
+  "name": "giza-ac",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "giza.ac", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./web",
+    "html_handling": "none"
+  }
+}
