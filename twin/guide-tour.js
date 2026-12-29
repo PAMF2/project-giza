@@ -76,7 +76,7 @@ export function tour({ preset, move, stages, beam, stop, uiState }) {
           go(false);
         },
         next: "Rewind the build",
-        limit: "Drag the model to rotate. This is not a measured point cloud.",
+        limit: "Drag or use the arrow keys to rotate this reconstruction.",
       },
       {
         label: "STOP AT THE ROOF",

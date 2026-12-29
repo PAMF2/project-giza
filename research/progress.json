@@ -1,0 +1,815 @@
+{
+  "areas": [
+    {
+      "id": "bedrock",
+      "title": "Bedrock & courses",
+      "headline": "How much was already rock?",
+      "study": "docs/15-twin.md",
+      "source": "raynaud",
+      "lab": "interior.html",
+      "record": {
+        "level": 2,
+        "detail": "Exposed rock is reported on three faces. Petrie’s northeast survey gives us 203 provisional course heights. Neither tells us the shape of the buried hill."
+      },
+      "calculation": {
+        "level": 2,
+        "detail": "Of {hill} possible hills, {fit} fit within the pyramid. Matches to the six approximate markers rose from {one} to {two} when three markers moved 2 m inward."
+      },
+      "simulation": {
+        "level": 1,
+        "detail": "The interior lab tests idealized hills and density. A separate schedule model explores how they could reduce work near the base.",
+        "study": "experiments/bedrock-makespan/README.md"
+      },
+      "check": {
+        "level": 0,
+        "detail": "The six markers still need independent survey coordinates. The one matching shape is not a measurement."
+      },
+      "next": "Can the known rock contacts and the two corner surveys be placed in one coordinate system?",
+      "issue": 21
+    },
+    {
+      "id": "quarry",
+      "title": "Quarrying",
+      "headline": "How fast could stone leave the quarry?",
+      "study": "experiments/construction-clock/README.md",
+      "source": "quarry",
+      "lab": "gc.html#quarry",
+      "record": {
+        "level": 2,
+        "detail": "Channels and sockets survive in the southern quarry. Its deepest cut does not give the starting height of every stone."
+      },
+      "calculation": {
+        "level": 2,
+        "detail": "At 0.05 to 0.071 blocks per worker per day, feeding one lane at the target rate takes roughly 845 to 1,200 quarry workers."
+      },
+      "simulation": {
+        "level": 1,
+        "detail": "The shift model varies the arrival time of finished blocks. It does not simulate a quarry face breaking apart."
+      },
+      "check": {
+        "level": 0,
+        "detail": "No independent production record for this specific quarry and crew has been matched to the simulated supply."
+      },
+      "next": "Can a measured extraction rate sustain the hauling crews across a full season?",
+      "issue": 14
+    },
+    {
+      "id": "river",
+      "title": "River transport",
+      "headline": "Where did the stone go?",
+      "study": "experiments/merer-logbook/README.md",
+      "source": "merer-annex",
+      "lab": "sources.html#id=merer-annex",
+      "record": {
+        "level": 2,
+        "detail": "Merer’s logbook names Akhet-Khufu as the destination of stone from Tura. Days 26 and 27 of Papyrus B leave the final unloading and placement points unknown."
+      },
+      "calculation": {
+        "level": 1,
+        "detail": "The travel ledger gives intervals between departures. Boat capacity and load per trip remain assumptions."
+      },
+      "simulation": {
+        "level": 0,
+        "detail": "No simulation yet links individual voyages, water levels, unloading and handoff to the yard."
+      },
+      "check": {
+        "level": 1,
+        "detail": "The ledger flags restored and lost entries. A reader of hieratic still needs to check the interpretation against the original."
+      },
+      "next": "Can an independent record connect a shipment to a specific landing or building?",
+      "issue": 11
+    },
+    {
+      "id": "haul",
+      "title": "Ground haulage",
+      "headline": "How many hands turn the drum?",
+      "study": "experiments/gc/crew.md",
+      "source": "friction",
+      "lab": "crew.html",
+      "record": {
+        "level": 1,
+        "detail": "Experiments on wet sand inform friction estimates. They do not tell us the resistance of a loaded sled or rotating post at Giza."
+      },
+      "calculation": {
+        "level": 2,
+        "detail": "The crew model accounts for the radius of the rope, starting torque, walking speed and available power."
+      },
+      "simulation": {
+        "level": 2,
+        "detail": "On one hypothetical 7.84 km route with no shaft drag, six operators take 77.3 hours and four take 115.7. Total labor is about 464 and 463 person-hours respectively."
+      },
+      "check": {
+        "level": 1,
+        "detail": "A second numerical method checks the speed calculation. A physical measurement of drag under side load is still missing."
+      },
+      "next": "How do the measured starting forces of a sled compare with the steady pull on the same surface?"
+    },
+    {
+      "id": "ascent",
+      "title": "Ramps & lifting",
+      "headline": "Could a ramp run inside the pyramid?",
+      "study": "experiments/muon-ramp-search/README.md",
+      "source": "muons",
+      "lab": "yard.html#C",
+      "record": {
+        "level": 1,
+        "detail": "Published muon images show density differences. A detected void alone cannot tell us whether it carried stone."
+      },
+      "calculation": {
+        "level": 2,
+        "detail": "The search compares predicted signals for open passages with published images. A known void gives a weaker signal than expected, which limits the interpretation."
+      },
+      "simulation": {
+        "level": 2,
+        "detail": "For a 2 × 2.5 m open spiral at 7% grade and 10 m behind the face, the model excludes 8% of 240 paths ending at 70 m and all 240 ending at 85 m. Filled passages remain possible."
+      },
+      "check": {
+        "level": 1,
+        "detail": "The researchers varied detector positions and tested impossible paths as controls. The analysis uses filtered images and awaits independent physics review."
+      },
+      "next": "Could independent detector data distinguish a short ramp from a space left for construction?",
+      "issue": 22
+    },
+    {
+      "id": "roof",
+      "title": "Chambers & beams",
+      "headline": "How did they set the last roof beam?",
+      "study": "docs/16-beams.md",
+      "source": "petrie-inside",
+      "lab": "twin.html#beams",
+      "record": {
+        "level": 2,
+        "detail": "Nine granite beams span the King’s Chamber. Surveyed breadths constrain their geometry, but the hidden lengths and upper surfaces affect mass.",
+        "study": "docs/18-walls.md"
+      },
+      "calculation": {
+        "level": 2,
+        "detail": "The beam study compares {haul} combinations of dimensions, density and haul conditions. It calculates the forces at the two ends of a beam."
+      },
+      "simulation": {
+        "level": 1,
+        "detail": "The preview can change placement order. It does not simulate the final loaded handoff and removal of temporary supports."
+      },
+      "check": {
+        "level": 1,
+        "detail": "The model checks that the two reactions balance the weight. A second calculation using the actual bearing surfaces is outstanding."
+      },
+      "next": "Can a crew seat the last beam and recover the supports without losing the load?",
+      "issue": 20
+    },
+    {
+      "id": "shafts",
+      "title": "Shaft masonry",
+      "headline": "Can a cover drop into place?",
+      "study": "docs/22-shaft-installation.md",
+      "source": "upuaut-uppersouth",
+      "lab": "modules.html#ks15",
+      "record": {
+        "level": 2,
+        "detail": "Gantenbrink reports a vertical joint in the upper southern shaft. We compared 62 selected spans across the four shaft profiles."
+      },
+      "calculation": {
+        "level": 2,
+        "detail": "At joint KS 15, one idealized square end needs about 52 cm of room to drop straight down. A vertical end clears the same neighbor with a 5 cm gap."
+      },
+      "simulation": {
+        "level": 1,
+        "detail": "The lab tests a single obstruction. It leaves out rigging space, rough joints and surrounding courses."
+      },
+      "check": {
+        "level": 1,
+        "detail": "The study varies registration across 201 offsets. An independent check of the underlying drawings is still needed."
+      },
+      "next": "Can the same assembly sequence accommodate the floor seams and wedges in adjacent courses?"
+    },
+    {
+      "id": "crews",
+      "title": "Traffic & fatigue",
+      "headline": "Can a fresh load leave every eight minutes?",
+      "study": "experiments/construction-clock/README.md",
+      "source": "heat-shift",
+      "lab": "replay.html",
+      "record": {
+        "level": 1,
+        "detail": "Modern heat studies inform the fatigue assumptions. We have no shift log for crews hauling up Khufu’s pyramid."
+      },
+      "calculation": {
+        "level": 2,
+        "detail": "For the eight-minute target, a formula and a lane simulation place the passing-bay limit near 110 m under the same assumptions."
+      },
+      "simulation": {
+        "level": 2,
+        "detail": "In a modeled eight-hour shift with 12 crews alternating directions, the lane delivers 53 loads in cool conditions and 36 at a wet-bulb globe temperature of 30 °C."
+      },
+      "check": {
+        "level": 2,
+        "detail": "Two implementations agree on all 42 pass or fail decisions for return traffic. In three cases the counts differ by one returning crew. This checks the calculation only.",
+        "study": "experiments/return-traffic/README.md"
+      },
+      "next": "Can several lanes share limited crews, rest space and a single unloading area without queues spreading?",
+      "issue": 14
+    },
+    {
+      "id": "finish",
+      "title": "Summit & casing",
+      "headline": "How did the last crew get down?",
+      "study": "experiments/construction-clock/README.md",
+      "source": "petrie-outside",
+      "lab": "replay.html",
+      "record": {
+        "level": 1,
+        "detail": "Measurements of surviving casing joints describe the finished fit. They leave the order of closure at the summit open."
+      },
+      "calculation": {
+        "level": 1,
+        "detail": "The model accounts for unloading time and available places on a working terrace. It does not budget for closing the last route."
+      },
+      "simulation": {
+        "level": 1,
+        "detail": "At 73.3 m with 12 crews and ten minutes per unload, a second unloading spot raises deliveries from 34 to 54. The true summit offers much less space."
+      },
+      "check": {
+        "level": 0,
+        "detail": "A complete summit sequence with the last crew’s exit and temporary works removed has not been reproduced."
+      },
+      "next": "Where can the last crew stand while it closes the final access route and removes the tools?"
+    },
+    {
+      "id": "clock",
+      "title": "Whole build",
+      "headline": "Could it all fit into twenty years?",
+      "study": "sprint/README.md",
+      "source": "petrie-viii",
+      "lab": "twin.html",
+      "record": {
+        "level": 0,
+        "detail": "No complete construction timetable is in the project archive. Twenty years is a scenario to test."
+      },
+      "calculation": {
+        "level": 2,
+        "detail": "Of {runs} proposed schedules, {schedules} had usable numerical inputs. They test delivery rates under assumed conditions."
+      },
+      "simulation": {
+        "level": 1,
+        "detail": "We can replay a single shift and preview 214 construction steps. We cannot yet replay a continuous build with a shared pool of people, stone and tools.",
+        "study": "docs/15-twin.md"
+      },
+      "check": {
+        "level": 0,
+        "detail": "There is no complete construction run to replicate. The next comparison needs the same starting resources across competing sequences."
+      },
+      "next": "Can one event log account for every stone, worker, tool, delay and dismantling task over a 20-year scenario?",
+      "issue": 14
+    }
+  ],
+  "proposals": [
+    {
+      "id": "internal",
+      "area": "ascent",
+      "title": "Internal ramp",
+      "by": "Team C · Internalists",
+      "origin": "existing",
+      "study": "experiments/muon-ramp-search/README.md",
+      "lab": "yard.html#C",
+      "status": "challenged",
+      "result": "The muon search challenges a continuous, high, open spiral. Short runs, filled ramps and other internal routes survive this test.",
+      "next": "Can a crew fill the final passage while keeping an exit open?",
+      "hypothesis": "HYP-C",
+      "issue": 22,
+      "source": "muons"
+    },
+    {
+      "id": "piles",
+      "area": "roof",
+      "title": "Small pyramids first",
+      "by": "Gabriel Correa Soares",
+      "origin": "contributor",
+      "study": "experiments/lane-tools/README.md",
+      "lab": "gc.html#core",
+      "status": "open",
+      "result": "Building separate stacks before filling the lanes can keep pace with ordinary courses with eight setting teams. The extra space might change the order of chamber work. That idea is still untested.",
+      "next": "With the same reserved chamber, do the open lanes improve beam access compared with level courses?",
+      "hypothesis": "HYP-GC",
+      "issue": 20,
+      "source": "gc-soares-b0gf1wmpgm"
+    },
+    {
+      "id": "post",
+      "area": "haul",
+      "title": "A capstan set in sand",
+      "by": "Igor Marinelli · after Gabriel Correa Soares",
+      "origin": "project",
+      "study": "experiments/gc/capstan.md",
+      "lab": "capstan.html",
+      "status": "open",
+      "result": "Lowering the rope from 60 to 15 cm cuts the modeled overturning moment by 75%. The calculation cannot tell us whether the post will stay upright or turn freely.",
+      "next": "How do starting torque, tilt and settlement change over 50 turns in sand compared with a lined socket?",
+      "hypothesis": "HYP-GC",
+      "source": "aera-giza-door-pivot"
+    },
+    {
+      "id": "edge",
+      "area": "ascent",
+      "title": "Recessed edge ramps",
+      "by": "Rosell Roig · modeled as route B",
+      "origin": "existing",
+      "study": "experiments/registry.md",
+      "lab": "yard.html#B",
+      "status": "open",
+      "result": "A guided load follows a 7° edge route to half height in the model. The route presumes that crews can leave perimeter blocks out and replace them later.",
+      "next": "Can the rope crew turn each corner and later fill the missing edge without losing access?",
+      "hypothesis": "HYP-B",
+      "issue": 23,
+      "source": "edge"
+    },
+    {
+      "id": "ballast",
+      "area": "ascent",
+      "title": "Returning workers as ballast",
+      "by": "Route J · shift test by @santleme",
+      "origin": "existing",
+      "study": "experiments/human-ballast/README.md",
+      "lab": "yard.html#J",
+      "status": "challenged",
+      "result": "Descending workers can help a lift in the force model. Every tested shift policy delivered no more stone per worker-hour than walking back down.",
+      "next": "Could a different return schedule improve output after charging every worker’s time and every reset?",
+      "issue": 18,
+      "source": "human-ballast"
+    },
+    {
+      "id": "road",
+      "area": "ascent",
+      "title": "Straight external ramp",
+      "by": "Team A · Traditionalists",
+      "origin": "existing",
+      "study": "teams/A/STATUS.md",
+      "lab": "yard.html#A",
+      "status": "challenged",
+      "result": "A reviewer rejected the revised 10 m design because the proposed road lacks a credible continuation. Its pull calculation alone passed. Other straight ramps remain open.",
+      "next": "How much material would a stable full-height route need, and where would that fill go afterward?",
+      "hypothesis": "HYP-A"
+    },
+    {
+      "id": "turn",
+      "area": "ascent",
+      "title": "Wrapping ramp",
+      "by": "Team B · Spiralists",
+      "origin": "existing",
+      "study": "teams/B/STATUS.md",
+      "lab": "arena.html",
+      "status": "open",
+      "result": "A change in direction cannot supply the claimed mechanical advantage. Straightening a route for the force calculation hides the space needed at corners.",
+      "next": "Can a loaded sled turn through 90° without the pulling team cutting across open space?",
+      "hypothesis": "HYP-B",
+      "issue": 10
+    },
+    {
+      "id": "crane",
+      "area": "ascent",
+      "title": "Timber bridge crane",
+      "by": "Project Giza · rig I",
+      "origin": "undetermined",
+      "study": "experiments/T-003A.md",
+      "lab": "yard.html#crane",
+      "status": "open",
+      "result": "A simulated 22-person crew placed 30 blocks on four tiers with an assumed eightfold mechanical advantage. The same setup stalled with 21 people. The drive and brake are hypothetical.",
+      "next": "Is there evidence for the bearings, holding brake and compound tackle assumed in the crane model?",
+      "issue": 17,
+      "source": "timber"
+    },
+    {
+      "id": "lever",
+      "area": "ascent",
+      "title": "Lever and cribbing",
+      "by": "Team D · Mechanists",
+      "origin": "existing",
+      "study": "experiments/registry.md",
+      "lab": "yard.html#D",
+      "status": "open",
+      "result": "In a guided test of paired timber jacks, 48 people stall and 52 pass. The model assumes a 12-second reset and does not demonstrate load support throughout the cycle.",
+      "next": "What holds the block between strokes while a crew moves the lever and cribbing?",
+      "hypothesis": "HYP-D"
+    },
+    {
+      "id": "weight",
+      "area": "ascent",
+      "title": "Descending counterweight",
+      "by": "Team E · Counterweights",
+      "origin": "existing",
+      "study": "experiments/registry.md",
+      "lab": "yard.html#E",
+      "status": "open",
+      "result": "A 1,500 kg counterweight helps at a return friction coefficient of 0.08 and hinders at 0.20 once the model accounts for the reset.",
+      "next": "What do both tracks lose to friction and braking during a complete cycle?",
+      "hypothesis": "HYP-E",
+      "source": "scheuring"
+    },
+    {
+      "id": "water",
+      "area": "haul",
+      "title": "Dampened haul roads",
+      "by": "Team F · Hydraulists",
+      "origin": "existing",
+      "study": "experiments/registry.md",
+      "lab": "yard.html#F",
+      "status": "open",
+      "result": "The model charges water delivery as well as pull. Two passes over the assumed track require 3,567 liters. The reduction in friction is hypothetical.",
+      "next": "How much water is needed to maintain lower drag as repeated loads wear the road?",
+      "hypothesis": "HYP-F",
+      "source": "friction"
+    },
+    {
+      "id": "float",
+      "area": "ascent",
+      "title": "A water-filled lift shaft",
+      "by": "Route K · analogy from Saqqara",
+      "origin": "existing",
+      "study": "experiments/registry.md",
+      "lab": "yard.html#K",
+      "status": "open",
+      "result": "A model can float a load if it starts with a high enough reservoir and a sealed shaft. The source proposal concerns Djoser. The required infrastructure has not been identified at Khufu.",
+      "next": "Where would the water head come from and how could the chamber refill for the next load?",
+      "source": "djoser"
+    },
+    {
+      "id": "transfer",
+      "area": "ascent",
+      "title": "A ramp followed by levers",
+      "by": "Team G · Hybridists",
+      "origin": "existing",
+      "study": "experiments/registry.md",
+      "lab": "yard.html#G",
+      "status": "open",
+      "result": "The transfer platform is a possible bottleneck. At a friction coefficient of 0.20 even 60 workers cannot complete the modeled transfer.",
+      "next": "Can a crew switch tools on a supported platform at a measured friction value?",
+      "hypothesis": "HYP-G"
+    },
+    {
+      "id": "paired-drums",
+      "area": "haul",
+      "title": "Two parallel capstans",
+      "by": "Team H · first design",
+      "origin": "project",
+      "study": "teams/H/STATUS.md",
+      "lab": "arena.html",
+      "status": "challenged",
+      "result": "The first design counted a 2.5-fold gain from two devices with a 1.25 ratio. They share the input effort. The revision dropped the paired drives.",
+      "next": "How does the corrected arrangement compare with direct pulling at equal total effort?",
+      "hypothesis": "HYP-H"
+    },
+    {
+      "id": "drum",
+      "area": "haul",
+      "title": "Winding drums in series",
+      "by": "Gabriel Correa Soares",
+      "origin": "contributor",
+      "study": "experiments/lane-tools/README.md",
+      "lab": "gc.html#haul",
+      "status": "open",
+      "result": "At steady pace, the modeled drum line matches eight hauling crews at a one-minute reset. At two minutes it delivers 55 loads against 60. No one has timed the reset on this rig.",
+      "next": "How long do the handoff, rope release and rewind take together?",
+      "hypothesis": "HYP-GC",
+      "issue": 14,
+      "source": "gc-soares-b0gf1wmpgm"
+    },
+    {
+      "id": "drum-road",
+      "area": "haul",
+      "title": "Winding a sled up a ramp",
+      "by": "Igor Marinelli · after Gabriel Correa Soares",
+      "origin": "project",
+      "study": "experiments/gc/README.md",
+      "lab": "gc.html#ramp",
+      "status": "open",
+      "result": "A fixed drum reduces the force per operator. On the 7° test ramp, one winding drum reaches 39.58 m before the next rope layer exceeds the assumed effort limit.",
+      "next": "Can crews move the anchor and keep the load secure without consuming the predicted labor savings?",
+      "hypothesis": "HYP-GC",
+      "issue": 10,
+      "source": "gc-soares-b0gf1wmpgm"
+    },
+    {
+      "id": "paired-lift",
+      "area": "ascent",
+      "title": "Drum-driven paired levers",
+      "by": "Gabriel Correa Soares",
+      "origin": "contributor",
+      "study": "experiments/gc/README.md",
+      "lab": "gc.html#lift",
+      "status": "open",
+      "result": "A modeled 65 cm stroke takes 9.46 minutes at a fixed drum radius. A real line builds up on the drum and changes the force needed.",
+      "next": "Can the frame hold the block through a full reset when the four corners rise unevenly?",
+      "hypothesis": "HYP-GC",
+      "source": "gc-soares-b0gf1wmpgm"
+    },
+    {
+      "id": "carrier",
+      "area": "roof",
+      "title": "Four slings under a granite beam",
+      "by": "Gabriel Correa Soares",
+      "origin": "contributor",
+      "study": "experiments/gc/README.md",
+      "lab": "gc.html#carrier",
+      "status": "open",
+      "result": "For an assumed 60 t beam and 45 cm rise, the model needs 37.39 kN at each handle. A source of that force and a way to advance the frame are missing.",
+      "next": "What could supply the force and let the rig advance while the beam remains supported?",
+      "hypothesis": "HYP-GC",
+      "source": "gc-soares-b0gf1wmpgm"
+    },
+    {
+      "id": "thermal",
+      "area": "quarry",
+      "title": "Thermal cracking and wedges",
+      "by": "Gabriel Correa Soares",
+      "origin": "contributor",
+      "study": "experiments/gc/README.md",
+      "lab": "gc.html#quarry",
+      "status": "untested",
+      "result": "The workshop shows a proposed split and counts interfaces. Its animation assumes separation. It does not predict limestone fracture.",
+      "next": "Would the proposed process leave marks distinguishable from ordinary tool channels?",
+      "hypothesis": "HYP-GC",
+      "source": "gc-soares-b0gf1wmpgm"
+    },
+    {
+      "id": "joint",
+      "area": "shafts",
+      "title": "Lowering a shaft cover vertically",
+      "by": "Project Giza · installation study",
+      "origin": "project",
+      "study": "docs/22-shaft-installation.md",
+      "lab": "modules.html#ks15",
+      "status": "open",
+      "result": "A plumb end clears one uphill obstruction in the model. The same approach with a square end needs a much larger gap. The reason for the actual joint shape remains unknown.",
+      "next": "Does the advantage persist with bedding, neighboring blocks and room for the lifting gear?",
+      "source": "upuaut-uppersouth"
+    },
+    {
+      "id": "hybrid",
+      "area": "clock",
+      "title": "Service roads and local lifting rigs",
+      "by": "Igor Marinelli · Expedition L",
+      "origin": "project",
+      "study": "experiments/registry.md",
+      "lab": "yard.html#J",
+      "status": "open",
+      "result": "A hybrid of edge lanes, descending riders and local lifting rigs has eight crossings in the screened layout. Without a bypass, the first arrangement lacks clearance.",
+      "next": "Can a loaded crew and the return lift pass one another after accounting for bridge supports?",
+      "issue": 12
+    },
+    {
+      "id": "hill",
+      "area": "bedrock",
+      "title": "Building around a natural hill",
+      "by": "Bedrock study · schedule test by @santleme",
+      "origin": "existing",
+      "study": "experiments/bedrock-makespan/README.md",
+      "lab": "interior.html",
+      "status": "open",
+      "result": "One assumed rock profile cuts model time by 10.65%. The estimate moves with the buried shape, the time spent dressing rock and the delivery rate.",
+      "next": "How much foundation work would be saved after charging for leveling and dressing the rock?",
+      "issue": 21,
+      "source": "raynaud"
+    },
+    {
+      "id": "acoustic",
+      "area": "ascent",
+      "title": "Single-pass acoustic lift",
+      "by": "Physics test by @gfantonitrac",
+      "origin": "existing",
+      "study": "experiments/acoustic-beam/README.md",
+      "lab": null,
+      "status": "challenged",
+      "result": "Even an ideal reflecting surface requires about 4.2 MW of incident sound to support 2.5 t. The study identifies no ancient source of that power.",
+      "next": "Can a different coupling mechanism close the energy budget under a stated ancient power limit?",
+      "source": "pressure"
+    },
+    {
+      "id": "vibration",
+      "area": "haul",
+      "title": "Vibration-assisted sliding",
+      "by": "Computational proposal by @santleme",
+      "origin": "contributor",
+      "study": "experiments/vibration-stick-slip/README.md",
+      "lab": null,
+      "status": "open",
+      "result": "A simulated vibrating surface beats ordinary traction only under specific assumptions about control and energy recovery. No historical drive has been identified.",
+      "next": "Would measured losses and actuator limits leave any advantage over an equal-power sled?",
+      "source": "slip"
+    },
+    {
+      "id": "zigzag",
+      "area": "ascent",
+      "title": "Switchbacks on one face",
+      "by": "Route comparison · Team B",
+      "origin": "existing",
+      "study": "docs/10-ramps.md",
+      "lab": null,
+      "status": "untested",
+      "result": "A switchback reverses direction on the same face. A successful turn onto an adjacent face does not demonstrate this tighter maneuver.",
+      "next": "Is there room for a 180° reversal with the sled secured during a change of rigging?",
+      "hypothesis": "HYP-B"
+    },
+    {
+      "id": "reuse",
+      "area": "finish",
+      "title": "Reuse ramp blocks in later courses",
+      "by": "Research question 23",
+      "origin": "undetermined",
+      "study": "docs/10-ramps.md",
+      "lab": null,
+      "status": "untested",
+      "result": "Reusing a construction road supplies stone but adds a second move. Filling a reserved edge road consumes stone. Those flows need separate accounts.",
+      "next": "Would the recovered stone justify the work of dismantling and lifting it again?",
+      "issue": 23
+    },
+    {
+      "id": "rollers",
+      "area": "haul",
+      "title": "Loose timber rollers",
+      "by": "Research notebook · chapter 10",
+      "origin": "existing",
+      "study": "docs/10-ramps.md",
+      "lab": null,
+      "status": "open",
+      "result": "Under ideal rolling without slip, a roller travels only half as far as the platform. Someone must continually return rollers to the front.",
+      "next": "Can rollers beat a sled once the comparison includes recovery, damaged timber, turns and stopping?"
+    },
+    {
+      "id": "animals",
+      "area": "haul",
+      "title": "Animals pulling on level ground",
+      "by": "Research notebook · chapter 7",
+      "origin": "existing",
+      "study": "docs/07-labor.md",
+      "lab": null,
+      "status": "open",
+      "result": "A force calculation substitutes eight hypothetical draft animals for some of the pulling team. It excludes handlers, feed, heat and losses at the harness.",
+      "next": "Does animal traction still save human work after charging for handling, fodder and water?",
+      "source": "rossel"
+    },
+    {
+      "id": "service",
+      "area": "crews",
+      "title": "Ramps for supplies rather than blocks",
+      "by": "Research question 19",
+      "origin": "undetermined",
+      "study": "experiments/registry.md",
+      "lab": null,
+      "status": "open",
+      "result": "An Expedition L comparison reserves a route for access. We have no timetable that moves supplies and returning equipment through that route at once.",
+      "next": "What route width and number of trips would keep crews supplied without moving stone on the service ramp?",
+      "issue": 19,
+      "source": "rossel"
+    },
+    {
+      "id": "bed",
+      "area": "roof",
+      "title": "A temporary masonry bed for the roof",
+      "by": "Research question 20",
+      "origin": "undetermined",
+      "study": "docs/16-beams.md",
+      "lab": "twin.html#beams",
+      "status": "untested",
+      "result": "A temporary bed could support most of a beam’s weight while a smaller rig steers it. The beam lab calculates final bearing forces. The transfer still needs a test.",
+      "next": "What path lets crews extract the temporary masonry after the ninth beam rests on its supports?",
+      "issue": 20,
+      "source": "petrie-inside"
+    },
+    {
+      "id": "void",
+      "area": "roof",
+      "title": "A construction opening above the gallery",
+      "by": "Research question 22",
+      "origin": "undetermined",
+      "study": "docs/15-twin.md",
+      "lab": "twin.html",
+      "status": "untested",
+      "result": "Muon observations indicate a low-density region above the Grand Gallery. A construction gap, a relieving space and several smaller gaps could produce different signals.",
+      "next": "Which detector views could distinguish a construction opening from several smaller gaps?",
+      "issue": 22,
+      "source": "muons"
+    },
+    {
+      "id": "core",
+      "area": "roof",
+      "title": "A permanent core before the outer work",
+      "by": "Research notebook · chapter 9",
+      "origin": "existing",
+      "study": "docs/09-top-down.md",
+      "lab": null,
+      "status": "untested",
+      "result": "Earlier masonry could support high work before the outside was complete. A sequence must still leave access for every later block.",
+      "next": "Can a team build the core first without blocking access to later wall and chamber placements?"
+    },
+    {
+      "id": "finish-down",
+      "area": "finish",
+      "title": "Dressing the casing from the top down",
+      "by": "Research notebook · chapter 9",
+      "origin": "existing",
+      "study": "docs/09-top-down.md",
+      "lab": null,
+      "status": "untested",
+      "result": "A much later account describes finishing upper parts first. It offers a possible order of finishing and no direct record of how the core was built.",
+      "next": "Can workers finish the upper surfaces as access is dismantled without damaging completed casing?",
+      "source": "herodotus"
+    }
+  ],
+  "questions": [
+    {
+      "id": "provenance",
+      "area": "ascent",
+      "title": "Pulley evidence",
+      "study": "research/Team-I-pulley-evidence.md",
+      "lab": null,
+      "source": "arnold",
+      "issue": 9,
+      "result": "A citation chain points to a bearing stone. Its date and whether it allowed rotation still need verification.",
+      "next": "Can the Giza bearing stone cited by Rigby be traced to a dated excavation context?"
+    },
+    {
+      "id": "bearings",
+      "area": "roof",
+      "title": "Last beam reactions",
+      "study": "docs/16-beams.md",
+      "lab": "twin.html#beams",
+      "issue": 13,
+      "result": "A beam with its center of mass off-center loads its two supports unequally. The hidden contact patches are uncertain.",
+      "next": "Can a second calculation reproduce the reactions for both a centered and an offset last beam?"
+    },
+    {
+      "id": "slope",
+      "area": "ascent",
+      "title": "Angle and grade",
+      "study": "docs/05-haul.md",
+      "lab": "transport.html",
+      "issue": 10,
+      "result": "An angle in degrees and a rise per hundred horizontal units describe different roads. Both conventions occur in these experiments.",
+      "next": "How much more horizontal space does a 7% road need than a 7° road to rise 73.3 m?"
+    },
+    {
+      "id": "infill",
+      "area": "roof",
+      "title": "Access during infill",
+      "study": "experiments/gc/README.md",
+      "lab": "gc.html#core",
+      "result": "The stack model accounts for the footprint of each course. It leaves access for workers and tools unresolved.",
+      "next": "Can every infill block reach its seat before the gap between stacks closes?"
+    },
+    {
+      "id": "command",
+      "area": "crews",
+      "title": "Communication between crews",
+      "study": "experiments/gc/README.md",
+      "lab": "gc.html#lift",
+      "source": "ucl-language",
+      "result": "The paired lift depends on coordinated movement. Merer records organized crews but gives no operating commands for the tools.",
+      "next": "What timing error between operators would make the modeled lift lose support?"
+    },
+    {
+      "id": "lines",
+      "area": "finish",
+      "title": "Surveying during construction",
+      "study": "docs/01-problem.md",
+      "lab": "twin.html",
+      "result": "The model uses one ideal reference square. Temporary works and mobile equipment could obscure the lines a surveyor needs.",
+      "next": "Which reference points must stay visible while the corners and outer faces are completed?"
+    },
+    {
+      "id": "maintenance",
+      "area": "clock",
+      "title": "Materials and repairs",
+      "study": "docs/06-materials.md",
+      "lab": null,
+      "result": "Each proposed tool needs an inventory that survives repeated use. The whole-build schedule lacks measured replacement intervals.",
+      "next": "How much timber and rope must be replaced over the full build, including the time spent on repairs?"
+    }
+  ],
+  "findings": [
+    {
+      "pr": 41,
+      "title": "Reset time changes the outcome",
+      "id": "drum",
+      "text": "Drums tied direct hauling with a one-minute reset. Two minutes cost the line five deliveries per shift."
+    },
+    {
+      "pr": 40,
+      "title": "A faster haul with similar labor",
+      "id": "haul",
+      "text": "On a 7.84 km route with no shaft drag, six operators finished 38 hours sooner than four in the model.",
+      "study": "experiments/gc/crew.md"
+    },
+    {
+      "pr": 39,
+      "title": "A limit on open spiral ramps",
+      "id": "internal",
+      "text": "The muon image test constrains tall open passages. Lower or filled routes remain unresolved."
+    },
+    {
+      "pr": 37,
+      "title": "Two places to unload",
+      "id": "finish",
+      "text": "In one simulated shift, a second unloading spot raised deliveries from 34 to 54 with 12 crews.",
+      "study": "experiments/construction-clock/README.md"
+    }
+  ]
+}

@@ -9,3 +9,5 @@ twin/node_modules/
 /native/build/
 /.local/
 /cinema/*.mp4
+
+.wrangler/

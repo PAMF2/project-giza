@@ -1,8 +1,10 @@
-# Khufu in 3D
+# Giza
 
-**Follow the build from the first course to the last roof beam.** Explore an idealized research model of Khufu’s pyramid. Inspect the surveyed architecture, try a different buried hill, then rewind and ask whether a proposed delivery route can reach the work face.
+[Explore giza.ac](https://giza.ac/) to see which parts of Khufu’s construction we can explain. Follow the evidence from the quarry to the summit, compare proposals and choose an open question to test.
 
-![Khufu research model](docs/figures/twin.jpg)
+[![Giza research homepage with Khufu’s reconstructed pyramid and links to the research](docs/figures/giza-home.jpg)](https://giza.ac/)
+
+[Research map](https://giza.ac/#map) · [Theories and open questions](https://giza.ac/#theories) · [3D model](https://giza.ac/twin.html) · [Search the sources](https://giza.ac/sources.html)
 
 ## How was Khufu’s Great Pyramid built?
 
@@ -17,6 +19,10 @@
 [Download the searchable library](https://github.com/Tokens4Humanity/project-giza/raw/refs/heads/main/web/sources.html) and open it in a browser. Find a paper, look inside the four air shafts, or trace an evidence ID to its source. You can also [browse the catalog on GitHub](docs/catalog.md) or [add a source](research/README.md).
 
 ## Explore the model
+
+**Follow the build from the first course to the last roof beam.** Explore an idealized research model of Khufu’s pyramid. Inspect the surveyed architecture, try a different buried hill, then rewind and ask whether a proposed delivery route can reach the work face.
+
+[![Khufu research model](docs/figures/twin.jpg)](https://giza.ac/twin.html)
 
 [Gabriel’s workshop](experiments/gc/README.md) explores how small pyramids could join into terraces at Khufu’s scale. Try the eight-lever carrier and compare the effort of a direct haul with a winding drum. Open `web/gc.html` in a local copy of the repository.
 
