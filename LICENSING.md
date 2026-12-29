@@ -12,6 +12,8 @@ Example attribution: “Project GIZA contributors, [Khufu in 3D](https://github.
 
 ## Scope notes
 
+- The Giza homepage plates are original illustrations by Project Giza contributors, CC BY 4.0. See the [rendering sources and assumptions](scripts/home/README.md#reproduce-the-illustration). The globe and wordmark in `web/home/tokens4humanity.*` identify [Tokens4Humanity](https://tokens4humanity.com/). The project licenses grant no rights to those marks.
+
 - Code embedded in prose follows the software license; an original essay embedded in HTML follows the documentation license. Citations do not license the cited papers or their figures.
 - Treat bundled JS, screenshots, rendered video, soundtracks, PDFs and composites as mixed unless explicitly cleared. License only the identifiable original components under the terms above. `web/twin.js`, `web/modules.js` and `web/yard.js` are generated bundles. See [Three.js terms](twin/THREE-LICENSE.txt), the [yard build](twin/build-yard.js) and upstream [Ammo.js](https://github.com/kripken/ammo.js) and [Bullet](https://github.com/bulletphysics/bullet3) notices. Preserve all applicable notices.
 - A bare fact is not a license to copy a source collection. Link restricted source data; supply your own measurements or permissible excerpts with provenance. Original illustrations should include a creator and rights statement.

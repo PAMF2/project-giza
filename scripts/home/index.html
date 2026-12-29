@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giza · How was the Great Pyramid built?</title>
+  <meta name="description" content="Explore Khufu’s Great Pyramid in 3D. Trace the evidence, compare construction theories and test an open question with Giza.">
+  <link rel="canonical" href="https://giza.ac/">
+  <meta property="og:site_name" content="Giza">
+  <meta property="og:url" content="https://giza.ac/">
+  <meta property="og:title" content="How was the Great Pyramid built?">
+  <meta property="og:description" content="Follow the evidence from the quarry to the summit. An open investigation in 3D.">
+  <meta property="og:image" content="https://giza.ac/home/exterior.webp">
+  <meta name="theme-color" content="#fcfbf8">
+  <link rel="icon" href="home/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="home/site.css">
+  <script defer src="home/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to research</a>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="icons" aria-hidden="true">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+    <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10m-4.5-17.5 9 5"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v1"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.5 11.5 0 0 0-3.63 22.4c.58.1.78-.25.78-.56v-2.2c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.15.09 1.76 1.19 1.76 1.19 1.02 1.76 2.69 1.25 3.34.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.3 1.19-3.1-.12-.29-.52-1.46.12-3.06 0 0 .97-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.64 1.6.24 2.77.12 3.06.74.8 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.42.36.78 1.05.78 2.13v3.22c0 .31.2.67.79.56A11.5 11.5 0 0 0 12 .7Z"/></symbol>
+  </svg>
+  <header class="mast wrap">
+    <a class="brand" href="./"><img src="home/mark.svg" alt="" width="44" height="36">Giza</a>
+    <nav id="nav" aria-label="Main">
+      <a href="#map">Research map</a>
+      <a href="#theories">Theories</a>
+      <a href="#experiments">Experiments</a>
+      <a href="sources.html">Sources</a>
+    </nav>
+    <a class="git" href="@@REPO@@"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> GitHub <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+    <button class="menu" hidden aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <section class="hero" aria-labelledby="headline">
+        <div class="intro">
+          <h1 id="headline">How was the <br>Great Pyramid <br>built?</h1>
+          <p>An open-source investigation into how Khufu’s builders moved and placed stone. Our goal is to replay a 20-year build in 3D, accounting for tools, physics and human fatigue.</p>
+          <div class="actions">
+            <a class="cta" href="twin.html"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg> Explore in 3D</a>
+            <a class="link" href="#contribute">Contribute <svg class="icon down" aria-hidden="true"><use href="#arr"/></svg></a>
+          </div>
+        </div>
+        <figure id="model">
+          <div class="plate">
+            <svg class="underlay" viewBox="0 0 1100 704" aria-hidden="true">
+              <defs>
+                <filter id="shade" x="-35%" y="-70%" width="170%" height="240%"><feGaussianBlur stdDeviation="17"/></filter>
+                <pattern id="grid" width="45" height="45" patternUnits="userSpaceOnUse" patternTransform="matrix(.86 .153 .508 -.259 50 540)"><path d="M45 0H0V45" fill="none" stroke="#847861" stroke-width="1.8"/></pattern>
+                <radialGradient id="soft"><stop offset=".38" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+                <mask id="fade"><ellipse cx="550" cy="488" rx="730" ry="276" fill="url(#soft)"/></mask>
+              </defs>
+              <path mask="url(#fade)" fill="url(#grid)" opacity=".42" d="M-180 200H1320V730H-180z"/>
+              <path class="shadow" filter="url(#shade)" fill="#573e1f" opacity=".29" d="M57 539 431 330 1058 460 692 663Z"/>
+              <path class="slice-shadow" filter="url(#shade)" fill="#573e1f" opacity=".26" d="M243 452 431 330 1058 460 880 575Z"/>
+            </svg>
+            <img class="outside" width="2200" height="1408" fetchpriority="high" src="home/exterior.webp" alt="Illustration of Khufu’s pyramid with stepped limestone courses. Block joints and the summit are reconstructed.">
+            <img class="inside" width="2200" height="1408" src="home/section.webp" alt="Longitudinal projection of the chambers, Grand Gallery and shafts above the pavement. Passage widths are emphasized." aria-hidden="true">
+            <svg class="lines" viewBox="0 0 1100 704" aria-hidden="true">
+              <path class="outline" d="M550 61 54 540 680 650 1046 462 M550 61 680 650"/>
+              <g class="measures">
+                <path d="M549 60H1083 M960 502H1083 M54 540l-42 23M679 650l-42 23"/>
+                <path class="rule" d="M1060 61v441M28 557l621 110m-629-103 16-14m605 124 16-14M1052 68l16-15m-16 456 16-15"/>
+              </g>
+              <g class="leaders" stroke="#763d21" stroke-dasharray="none">
+                <path d="M578 370 736 593H748 M438 273 176 174H153"/>
+                <g fill="#803d1b" stroke="#fff" stroke-width="2.6">
+                  <circle cx="578" cy="370" r="7"/><circle cx="438" cy="273" r="7"/>
+                </g>
+              </g>
+            </svg>
+            <span class="measure rise">146.6 m</span><span class="measure length">230.3 m</span>
+            <a class="spot king" href="#roof-record">King’s Chamber</a>
+            <a class="spot shaft" href="#shafts-record">Shafts</a>
+          </div>
+          <figcaption>
+            <div class="switch" hidden role="group" aria-label="Pyramid view">
+              <button aria-pressed="true" data-view="exterior">Exterior</button>
+              <button aria-pressed="false" data-view="section">Cutaway</button>
+            </div>
+            <a class="model-info" aria-label="Geometry and reconstruction notes" href="@@REPO@@/blob/main/docs/15-twin.md" title="Geometry and reconstruction notes"><svg class="icon" aria-hidden="true"><use href="#info"/></svg></a>
+          </figcaption>
+        </figure>
+      </section>
+      <nav class="numbers" aria-label="Research totals">
+@@TOTALS@@
+      </nav>
+      <section id="map" aria-labelledby="map-heading">
+        <div class="heading">
+          <h2 id="map-heading">Where the evidence stands</h2>
+          <a class="text-btn" href="#criteria"><svg class="icon" aria-hidden="true"><use href="#info"/></svg>How to read the map</a>
+        </div>
+        <p class="lede"><a href="#river-record">Stone shipments</a> appear in a contemporary logbook. Two models agree on <a href="#crews-check">return traffic</a>. We have yet to connect the <a href="#clock-simulation">whole build</a>.</p>
+        <div class="atlas">
+          <div>
+            <div class="heat" aria-label="Research coverage">
+@@GRID@@
+            </div>
+            <div class="legend"><span><i class="level2"></i>Supported</span><span><i class="level1"></i>Partial</span><span><i class="level0"></i>Missing</span></div>
+          </div>
+          <div id="reading" aria-live="polite">
+@@PANELS@@
+          </div>
+        </div>
+        <details id="criteria" class="method">
+          <summary>What the colors and counts mean</summary>
+          <div>
+            <p>Each square describes the evidence available for one question. The colors measure coverage. They give no probability that a method was used.</p>
+            <p><b>Historical record</b> looks for direct observations or contemporary documents. <b>Calculation</b> looks for a reproducible numerical test. <b>Simulation</b> looks for a run of the stated process with explicit limits. <b>Cross-check</b> looks for an independent test of the same result.</p>
+            <p>Dark green means that criterion is met for the stated scope. Pale green marks an indirect source, a partial model or an internal check. Gray marks a gap in our records.</p>
+            <p>We count named proposals and variants once, including unsuccessful ones. “Developed here” means the specific proposal arose in Project Giza, without claiming worldwide priority. Each listed open question counts once. Model inputs, generated drafts and PRs do not count as separate theories.</p>
+            <p>@@VERDICTS@@ A failed test under one set of conditions can challenge a proposal. Ruling it out requires a reproducible contradiction and independent review under our <a href="@@REPO@@/blob/main/RESEARCH_CHARTER.md">research charter</a>.</p>
+          </div>
+        </details>
+      </section>
+      <section id="theories" aria-labelledby="ideas-heading">
+        <div class="heading"><h2 id="ideas-heading">Theories and open questions</h2>
+          <label class="find" hidden><svg class="icon" aria-hidden="true"><use href="#search"/></svg><input type="search" aria-label="Search theories and questions" placeholder="Search the research"></label>
+        </div>
+        <div class="tabs" role="group" aria-label="Research filters" hidden>
+@@FILTERS@@
+        </div>
+        <p class="reason" hidden></p>
+        <div id="proposals">
+@@IDEAS@@
+        </div>
+        <div id="questions">
+          <h3>Open questions</h3>
+@@GAPS@@
+        </div>
+        <div class="more"><button hidden class="outline-btn" type="button" id="more">Show more</button></div>
+      </section>
+      <section id="experiments" aria-labelledby="labs-heading">
+        <h2 id="labs-heading">Try an experiment</h2>
+        <div class="labs">
+@@LABS@@
+        </div>
+        <div class="links">
+@@LINKS@@
+        </div>
+      </section>
+      <section id="findings">
+        <div class="heading"><h2>Recent findings</h2><a class="text-btn" href="@@REPO@@/pulls?q=is%3Apr+is%3Amerged">Review history ↗</a></div>
+@@FINDINGS@@
+      </section>
+      <section id="contribute">
+        <h2>Help reconstruct the build.</h2>
+        <p>Trace a source, challenge a calculation or propose a tool. A test that fails can narrow the search just as much as one that works.</p>
+        <div class="actions">
+          <a class="cta" href="@@REPO@@/issues/15">Find a task <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          <a class="link" href="@@REPO@@/issues/new/choose">Submit research <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+      </section>
+      <footer>
+        <a class="brand" href="./"><img src="home/mark.svg" alt="" width="44" height="36">Giza</a>
+        <a href="sources.html">@@SOURCES@@ sources</a><a href="@@REPO@@/blob/main/RESEARCH_CHARTER.md">Research charter</a>
+        <a href="@@REPO@@/blob/main/CONTRIBUTORS.md">Contributors</a>
+        <a href="@@REPO@@/blob/main/LICENSING.md">Licenses</a>
+        <a class="creator" href="https://tokens4humanity.com/" aria-label="Created by Tokens4Humanity">
+          Created by
+          <img width="34" height="34" src="home/tokens4humanity.svg" alt="">
+          <span><img width="1016" height="435" src="home/tokens4humanity.webp" alt="Tokens4Humanity"></span>
+        </a>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

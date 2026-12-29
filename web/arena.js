@@ -14,7 +14,7 @@
       local
         ? "/" + id
         : {
-            lift: "./index.html",
+            lift: "./lift.html",
             twin: "./twin.html",
             ideas: "https://github.com/igmarinelli/project-giza/issues",
             modules: "./modules.html",

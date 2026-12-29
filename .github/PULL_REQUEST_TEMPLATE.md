@@ -13,6 +13,15 @@ Primary model: <!-- Name and version, None, or Unknown. Note its role and what y
 <!-- List exact URLs or file paths, steps, commands, expected and actual results, and anything untested. For new public pages, verify canonical URLs in the sitemap. -->
 **Visual changes require images of the actual result.** Attach desktop and mobile screenshots for UI changes, or an exported image for a chart, diagram or simulation. Skip for nonvisual work.
 
+## Giza homepage review
+
+<!-- Authors and agents, follow research/AGENTS.md on every PR.
+Check the evidence map, proposals, open questions and findings, even for an inconclusive trial.
+Uncomment exactly one line below and replace the example reason with your own. See CONTRIBUTING.md.
+Homepage impact: updated | Describe which evidence, result or gap changed.
+Homepage impact: unchanged | Explain why the current public summary still holds.
+-->
+
 ## Findings
 
 <!-- What did you learn? Include limits, failures and open questions. Link llm-thought-process.md if useful. -->
