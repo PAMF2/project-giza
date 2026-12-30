@@ -32,9 +32,30 @@ All numbers are printed by `summary.py` into [summary.out](summary.out). The fir
 - **Under loud noise the answers are precise and incomplete.** In T6 only 48 of 927 claimed cells are false, against 746 of 1,466 for the baseline. But the answers hold 807 of 1,927 true cells with signal, 36.9% as the mean of the images. 31 of 40 answers hold a tunnel and 7 are empty, though every image has a tunnel. Of all true cells, seen or not, they hold 29.6%.
 - **Passing T1 and T5 is partly automatic.** An answer that needs more than half of the samples rarely claims anything. Samples drawn with no image at all claim a given cell about 1.4% of the time (`result-prior.json`), so they would pass these two tests as well. Only T0 and T6 show whether the rule keeps real signal, and T6 failed.
 - **Single samples still invent tunnels in the second version:** 208 of 640 on simulated noise and 272 of 640 on the louder noise. With no image at all, 406 of 640 do. One sample of this model is a drawing, not a finding. Only the agreement of the samples passed a test.
-- **A kind of layout it never saw is mostly missed, twice.** On switchbacks the model found 47.1% of the visible cells in the first version and 46.9% on new images in the second; the baseline 70.8% and 72.2%. The model made fewer false claims (6.8% and 5.2% against 42.0% and 42.9%), but it is not a tool for shapes outside its training set, which was the reason to try it.
+- **A kind of layout it never saw is found under half, twice, and the misses are on the north face.** On switchbacks the model found 47.1% of the visible cells in the first version and 46.9% on new images in the second; the baseline 70.8% and 72.2%. The model made fewer false claims (6.8% and 5.2% against 42.0% and 42.9%), but it is not a tool for shapes outside its training set, which was the reason to try it. On the north face it found 21.4% and on the east 66.8%: see [T2 by face](#t2-by-face-exploratory).
 - **"Found" counts only cells the detectors can see.** A cell has signal when one cell of tunnel there gives at least 1 error in the images. Of all true cells, seen or not, the answers of the second version hold 67.7% (1,824 of 2,696), and those of the first 67.1%.
 - **0 of 40 is not never.** With 40 images, a true rate of up to about 7% would still give 0 of 40 one time in twenty.
+
+## T2 by face (exploratory)
+
+A reviewer of [pull request #48](https://github.com/Tokens4Humanity/project-giza/pull/48) saw that most misses of T2 are on the north face and asked why. This was looked at after the tests were opened. No protocol names it, and no verdict changes. All numbers are printed by `by_face.py` into [by-face.out](by-face.out).
+
+| Switchbacks, both versions, share of visible cells found | Diffusion model | Baseline |
+|---|---|---|
+| North face, 41 images | 21.4% (287 of 1,341) | 63.0% (845 of 1,341) |
+| East face, 39 images | 66.8% (1,162 of 1,740) | 78.0% (1,357 of 1,740) |
+
+Each version shows it alone: north 21.1% and 21.8%, east 67.7% and 65.8%.
+
+**What the data supports: the north images are fainter, and the model needs a strong image to find a kind it was not shown.**
+
+- **Observed: the north images are fainter.** The tunnels are the same on both faces (51 cells an image, same heights). On the north 65% of the tunnel cells have signal, on the east 87%. A visible cell gives 1.97 errors on the north and 2.54 on the east. A whole image is 10.4 errors on the north (8.3 to 12.0) and 15.5 on the east (12.9 to 17.5): no north image is as strong as the weakest east image. Columns 9 to 11 of the 16 of the north face are almost blind (4 of 45 cells with signal, against 44 of 45 on the east).
+- **Observed: when the noise is swapped, the result swaps.** The 40 images of the first version were sampled again with the same tunnels and the same noise draws, the noise scaled so that each face gets the image size of the other, and both methods told (`by_face.py rerun`). North with the noise times 0.67: 21.1% becomes 77.5% (baseline 63.2% to 83.8%). East with the noise times 1.49: 67.7% becomes 16.0% (baseline 76.8% to 51.3%). Ten north images sampled again with the noise unchanged went from 11.7% to 16.5%, so about 5 points can come from the seed of the sampler.
+- **Observed: the trained kinds do not need this.** In T0 the model finds 87.0% of the visible cells on the north face and 90.2% on the east, and 79.8% in the 35 images of T0 that are no stronger than the north switchbacks (up to 12.0 errors).
+- **Ruled out:** the training set (tunnel cells by face in its first 20,000 layouts: 25.0%, 24.9%, 25.1%, 25.0%); the prior (samples with no image claim 1.41% of the north cells and 1.34% of the east); the size, depth and place of the tunnels (one generator for both faces); false claims (6.3% north, 6.0% east).
+- **Not known:** what in a faint image stops the model. The signal of the single cells is not enough to explain it: north cells found as often as east cells of the same signal would give 47.6%, which accounts for 19 of the 45 points (for the baseline, 12 of 15). Within a face the stronger images are not found better (north, by thirds: 22.6%, 21.4%, 20.7%). The swap scaled the noise only; it did not move a tunnel or a detector, and it used one seed of the sampler and 20 images a face. Why the detectors see less of the north face comes from the ray model of the ramp search and was not looked into.
+
+The baseline found more than the model in all four cases.
 
 ## The published images (T4)
 
@@ -60,7 +81,7 @@ T6 failed. **So the empty answer on the published images says nothing about the 
 
 What this does not say:
 
-- **"No tunnel claimed" is not "no tunnel exists".** The model can only draw what its simulated training layouts contain: open tunnels of 2.0 × 2.5 m, 10 m behind a face, 50 to 110 m high, as spirals or runs on one face. It missed most of a kind it was not shown. Other depths, sizes, shapes and filled ramps were never possible answers.
+- **"No tunnel claimed" is not "no tunnel exists".** The model can only draw what its simulated training layouts contain: open tunnels of 2.0 × 2.5 m, 10 m behind a face, 50 to 110 m high, as spirals or runs on one face. It found under half of a kind it was not shown, and about a fifth where the image was faint. Other depths, sizes, shapes and filled ramps were never possible answers.
 - **Coverage decides what could be seen.** 47% of the cells have signal at all: 42% on the north face, 59% east, 33% south, 53% west. Below 70 m none do (top-left panel of the figure).
 - **At the setting used on the real images the method misses more than half of a true tunnel.** There the model is told that the error is 1.61 times wider, which weakens the pull of the image. T5 shows that it does not invent a tunnel at that setting, and T6 that it finds 41.9% of the visible cells of one that is there.
 - **The real images pull the samples more than any noise we tested.** Two cells pass one half without the rim and none with it, so they depend on the choice of rim. In the 80 noise images no cell was claimed by more than 37.5% of the samples. The baseline, told the wider error, claims 54 cells and a tunnel on the real images, against 21 cells on average and a tunnel in 2 of 40 on noise that loud. Both methods see more in the real images than in the tested noise. An error of the ray model would do this, and so would other things; no rule here lets us choose, and none of it is a detection.
@@ -88,7 +109,9 @@ Found by two separate AI reviews, of the first and of the second version, and st
 - **The images are made with the same grid and templates that are used to read them.** A real tunnel does not sit on a grid.
 - **Only the noise is new in the second version.** The model, the tuning set and the seeds of the sampler are the same as in the first.
 - **The rule of the second version came from the data of the first.** That no noise image of the first version had a cell above one half was seen first and made the rule afterwards.
-- **T6 failed on one of its two marks only**, and by 8 points on 40 images. A finer step size or more samples might pass it. That would be a new attempt with new images, not a repair of this one.
+- **T6 failed on one of its two marks only**, and by 8 points on 40 images over all images together (13 as the mean of the images). A finer step size or more samples might pass it. That would be a new attempt with new images, not a repair of this one.
+- **T6 is stricter than T0.** A cell "has signal" at 1 error of the simulated noise (`judge` in `tests.py`). T6 keeps that mark, as `PROTOCOL-v3.md` says, though its noise is 1.61 times wider, so a cell counts from 0.62 of an error. Counted from 1 error of the wider noise, the answers hold 50.4% of the cells over all images together (645 of 1,280) and 41.4% as the mean of the images. That is not a rule of any protocol and the verdict stands. The share found also depends on the strength of the image: 8.3% in the ten faintest (20 of 242; 6 of these 10 answers are empty) and 53.3% in the ten strongest (425 of 797). Found by a reviewer of the pull request; exploratory, in [by-face.out](by-face.out).
+- **The north face of T2 is confounded with a faint image.** No north switchback is as strong as any east one, so T2 as run cannot tell the face from the strength. Only the later swap of the noise does, and it is exploratory.
 - **T3 was not run again.** T2 of the second version was run late, with the third step, after the review.
 - The test on real data proposed in discussion #46, hiding the Grand Gallery and King's Chamber from the model and seeing whether it finds them, was not run.
 
@@ -128,9 +151,11 @@ V2=1 python3 tests.py t6               # third step, about 25 minutes; then t2, 
 python3 fair_baseline.py > fair-baseline.out   # the baseline told the wider error, 3 minutes
 python3 summary.py > summary.out       # seconds
 python3 figure.py                      # seconds
+python3 by_face.py rerun               # exploratory: T2 of the first version with the noise of the two faces swapped, about 50 minutes
+python3 by_face.py > by-face.out       # exploratory: T2 by face and T6 by strength, seconds
 ```
 
-Run times are from the file times of our runs, two threads, sometimes two tests at once. Needs the packages of the ramp search and PyTorch (run with Python 3.11, numpy 2.4.6, scipy 1.17.1, PyTorch 2.16.0 on a CPU). The runs are seeded. The trained model, the cell templates and the samples are not stored, so a repeat trains the model again; whether a new training gives the same counts to the last digit was not checked. Delete `part-*.npy` before a repeat: `tests.py` reuses any it finds.
+Run times are from the file times of our runs, two threads, sometimes two tests at once (`by_face.py rerun`: four threads). Needs the packages of the ramp search and PyTorch (run with Python 3.11, numpy 2.4.6, scipy 1.17.1, PyTorch 2.16.0 on a CPU). The runs are seeded. The trained model, the cell templates and the samples are not stored, so a repeat trains the model again; whether a new training gives the same counts to the last digit was not checked. Delete `part-*.npy` before a repeat: `tests.py` reuses any it finds.
 
 **Rights:** the published figure is not stored here; `fetch.py` of the ramp search downloads it. The last row of `img/result.png` is a new plot of values derived from it. Credit for the measurement belongs to the ScanPyramids team, who have not reviewed or endorsed this.
 
