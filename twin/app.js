@@ -731,7 +731,7 @@ function surveyPage() {
   txt("gainV", gain + "×");
   c.clearRect(0, 0, 1100, 365);
   let left = 35;
-  c.font = "17px system-ui";
+  c.font = "17px Inter,system-ui";
   c.textAlign = "center";
   for (const w of audit) {
     const span = w.nominal * 0.0254 * 30;
