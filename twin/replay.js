@@ -262,7 +262,7 @@ function drawChart() {
     X = (v) => pad.l + (v / log.end) * (w - pad.l - pad.r),
     Y = (v) => h - pad.b - (v / length) * (h - pad.t - pad.b);
   g.scale(k, k);
-  g.font = "12px system-ui";
+  g.font = "12px Inter,system-ui";
   g.fillStyle = "#a9bbb8";
   g.strokeStyle = "#31474a";
   for (const x of log.edges_m) {

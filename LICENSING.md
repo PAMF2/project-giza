@@ -12,6 +12,8 @@ Example attribution: “Project GIZA contributors, [Khufu in 3D](https://github.
 
 ## Scope notes
 
+- The website serves [Inter](web/fonts/inter.license), [Roboto Mono](web/fonts/roboto-mono.license) and [Source Serif 4](web/fonts/source-serif-4.license) under the SIL Open Font License 1.1. The files and notices are in [web/fonts](web/fonts/).
+
 - The Giza homepage plates are original illustrations by Project Giza contributors, CC BY 4.0. See the [rendering sources and assumptions](scripts/home/README.md#reproduce-the-illustration). The globe and wordmark in `web/home/tokens4humanity.*` identify [Tokens4Humanity](https://tokens4humanity.com/). The project licenses grant no rights to those marks.
 
 - Code embedded in prose follows the software license; an original essay embedded in HTML follows the documentation license. Citations do not license the cited papers or their figures.

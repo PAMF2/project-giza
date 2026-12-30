@@ -26,7 +26,7 @@ export function shaftLab() {
       y = Y(r.lo),
       to = Y(r.hi);
     ctx.clearRect(0, 0, 850, 530);
-    ctx.font = "22px system-ui";
+    ctx.font = "22px Inter,system-ui";
     ctx.fillStyle = "#9edaca";
     ctx.lineWidth = 1.5;
     levels.forEach((z, i) => {
