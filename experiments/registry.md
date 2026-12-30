@@ -119,7 +119,7 @@ Documentary analysis of Papyrus Jarf B, days 26–27, with an investigation boar
 
 ## Bay layouts: a diffusion model against a plain search (issue #14)
 
-[Report](bay-layout-diffusion/README.md) · in `experiments/bay-layout-diffusion`, run `search.py train`, `search.py run`, `search.py more` and `figure.py` (numpy, PyTorch, matplotlib, seeded). Places 3 to 6 passing bays anywhere on the lane of the construction clock and scores each layout by the fewest loads delivered in four runs. By a rule fixed first, a diffusion model trained on 5,000 scored layouts did not beat both a random and a cross-entropy search in any of 8 cases. Whatever the method, with loaded crews first and 3 to 5 bays, layouts with a first bay near the base deliver 5 to 7 more loads than equal spacing in runs no search saw. Simulated only.
+[Report](bay-layout-diffusion/README.md) · in `experiments/bay-layout-diffusion`, run `search.py train` and `search.py run`, then again with `BASE_MIN=0.5` and `BASE_MIN=2`, and `figure.py` (numpy, PyTorch, matplotlib, seeded). Places 3 to 6 passing bays anywhere on the lane of the construction clock and scores each layout by the fewest loads delivered in four runs. By a rule fixed first, a diffusion model trained on 5,000 scored layouts beat both a random and a cross-entropy search in at most 1 of 8 cases, in each of three settings. The first round used zero minutes at the base, and its large gain of uneven bays over equal spacing is an effect of that default: it falls to 0 to 3 loads at half a minute. Simulated only.
 
 ## Gabriel's tools on the hauling lane (issue #14)
 

@@ -10,6 +10,9 @@ APART = 25.0
 RULES = ("loaded-priority", "alternating")
 CASES = [(k, rule) for k in (3, 4, 5, 6) for rule in RULES]
 RUNS = (dict(), dict(vary_move=0.1, seed=1), dict(vary_move=0.1, seed=2), "closure")
+# Minutes a crew spends at the base before it can leave again. The plan used the clock's default, zero.
+BASE_MIN = float(os.environ.get("BASE_MIN", 0))
+TAG = "" if BASE_MIN == 0 else "-base-%s" % os.environ["BASE_MIN"]
 
 
 def valid(bays):
@@ -19,7 +22,7 @@ def valid(bays):
 
 def delivered(bays, rule, **changes):
     """Loads delivered in one shift with bays at the given distances along the lane."""
-    sim = Sim(Config(spacing_m=LENGTH / (len(bays) + 1), crews=8, bay_up=2, policy=rule, **changes))
+    sim = Sim(Config(**{"spacing_m": LENGTH / (len(bays) + 1), "crews": 8, "bay_up": 2, "policy": rule, "base_min": BASE_MIN, **changes}))
     sim.edges = [0.0, *bays, LENGTH]
     spans = [b - a for a, b in zip(sim.edges, sim.edges[1:])]
     sim.up_ms = [round(x / sim.c.v_up * 1000) for x in spans]

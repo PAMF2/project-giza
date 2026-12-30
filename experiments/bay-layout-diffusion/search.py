@@ -118,28 +118,33 @@ def training_set(pool):
             got[rule == j] = scores(pool, lay[rule == j], L.RULES[j])
         out[k] = (lay, rule, got)
         print("training layouts scored, K = %d: mean %.1f, best %d and %d" % (k, got.mean(), got[rule == 0].max(), got[rule == 1].max()), flush=True)
-    np.savez_compressed(os.path.join(L.HERE, "training.npz"), **{"%s%d" % (n, k): v for k, t in out.items() for n, v in zip(("lay", "rule", "got"), t)})
+    np.savez_compressed(os.path.join(L.HERE, "training%s.npz" % L.TAG), **{"%s%d" % (n, k): v for k, t in out.items() for n, v in zip(("lay", "rule", "got"), t)})
 
 
 def run(pool):
-    data = np.load(os.path.join(L.HERE, "training.npz"))
-    rows = []
+    data = np.load(os.path.join(L.HERE, "training%s.npz" % L.TAG))
+    out = os.path.join(L.HERE, "results%s.json" % L.TAG)
+    rows = json.load(open(out)) if L.TAG and os.path.exists(out) else []  # a stopped second-round run resumes
     for k in (3, 4, 5, 6):
         lay, rule, got = data["lay%d" % k], data["rule%d" % k], data["got%d" % k]
+        if all(any(r["bays"] == k and r["rule"] == name for r in rows) for name in L.RULES):
+            continue
         nets = [train_model(k, lay, rule, got, seed) for seed in range(SEEDS)]
         for j, name in enumerate(L.RULES):
+            if any(r["bays"] == k and r["rule"] == name for r in rows):
+                continue
             row = {"bays": k, "rule": name, "equal spacing": int(L.score(L.equal(k), name)), "best in the training set": int(got[rule == j].max()),
                    "random": [], "cross-entropy": [], "diffusion": [], "diffusion, mean of samples": [], "random, mean": [], "diffusion, share valid": []}
             for seed in range(SEEDS):
                 rng = np.random.default_rng(1000 * k + 10 * j + seed)
                 _, a = random_search(pool, rng, k, name)
                 _, b = cross_entropy(pool, rng, k, name)
-                c = scores(pool, sample_model(nets[seed], k, j, BUDGET, seed), name)
+                c = scores(pool, sample_model(nets[seed], k, j, BUDGET, seed, got[rule == j].max() / 55, 0.5 if L.TAG else 2.0) if L.TAG else sample_model(nets[seed], k, j, BUDGET, seed), name)
                 row["random"].append(int(a.max())); row["cross-entropy"].append(int(b.max())); row["diffusion"].append(int(c.max()))
                 row["diffusion, mean of samples"].append(float(c.mean())); row["random, mean"].append(float(a.mean())); row["diffusion, share valid"].append(float((c > 0).mean()))
             rows.append(row)
             print(json.dumps(row), flush=True)
-    json.dump(rows, open(os.path.join(L.HERE, "results.json"), "w"), indent=1)
+            json.dump(rows, open(out, "w"), indent=1)
 
 
 def fresh(item):
