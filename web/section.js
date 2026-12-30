@@ -56,13 +56,13 @@ function draw(){
   c.lineWidth=3.5;line(p,q,'#123438');c.lineWidth=1.7;line(p,q,'#d5fffa');
   for(const pos of [p,q]){c.beginPath();c.arc(...point(pos),pos===p?5:3,0,Math.PI*2);c.fillStyle='#d5fffa';c.fill();c.strokeStyle='#193636';c.stroke()}
  }
- const pixels=50*scale;c.fillStyle='#c2d4d0';c.font='12px system-ui';c.fillText('50 m',12,h-15);c.fillRect(12,h-9,pixels,1);c.fillRect(12,h-12,1,6);c.fillRect(12+pixels,h-12,1,6);
+ const pixels=50*scale;c.fillStyle='#c2d4d0';c.font='12px Inter,system-ui';c.fillText('50 m',12,h-15);c.fillRect(12,h-9,pixels,1);c.fillRect(12,h-12,1,6);c.fillRect(12+pixels,h-12,1,6);
  put('hint',mode==='slice'&&a<=0?'Looking at the back. Choose Front to see the section.':mode==='rock'&&!m.hill?'No hill in this scenario. Increase height to add rock.':'Drag to orbit. Section and casing controls change the view only.');
 }
 function scan(){
  if($('synthetic').hidden)return;
  const {w,h,c}=canvas('plot'),span=Math.max(1,...rays.map(r=>Math.abs(r.delta))),x=i=>48+(w-70)*i/140,y=v=>h/2-((h-54)/2)*v/span;
- c.font='12px system-ui';c.lineWidth=1;c.fillStyle='#b4c9c9';c.textAlign='right';
+ c.font='12px Inter,system-ui';c.lineWidth=1;c.fillStyle='#b4c9c9';c.textAlign='right';
  for(let j=-2;j<=2;j++){const v=span*j/2;c.fillText(v.toFixed(1),41,y(v)+4);c.fillStyle=j?'#90b5ad30':'#90b5ad99';c.fillRect(48,y(v),w-70,1);c.fillStyle='#b4c9c9'}
  c.textAlign='center';for(const i of [0,35,70,105,140])c.fillText(`${i-70}°`,x(i),h-5);
  const i=num('angle')+70,r=rays[i];c.fillStyle='#ffcc8877';c.fillRect(x(i),10,1,h-30);c.beginPath();rays.forEach((v,j)=>c[j?'lineTo':'moveTo'](x(j),y(v.delta)));c.strokeStyle='#95e2cf';c.lineWidth=2.5;c.stroke();c.fillStyle='#ffcf87';c.beginPath();c.arc(x(i),y(r.delta),5,0,2*Math.PI);c.fill();
@@ -115,7 +115,7 @@ function surveyDraw(){
  for(let i=0;i<4;i++)shape([pyramid[i],pyramid[(i+1)%4],[0,0,H]],['#cda86f31','#d2a66d22','#ffd18b14','#b0916633'][i],'#ddbd8580');
  if(!tilt)shape([[-R,0,0],[R,0,0],[R,0,-39],[-R,0,-39]],'#48797142');
  c.setLineDash([4,4]);shape([[-R,0,0],[R,0,0]],null,'#98cabc');c.setLineDash([]);
- c.font='12px system-ui';c.fillStyle='#bdd7d1';c.textAlign='center';
+ c.font='12px Inter,system-ui';c.fillStyle='#bdd7d1';c.textAlign='center';
  if(!closeUp&&!tilt){for(const [x,str] of [[-101,'NORTH'],[101,'SOUTH']])c.fillText(str,...pos([x,0,-12]));c.fillText('0 m',...pos([103,0,3]))}
  const color=(id,native)=>focus===id?'#ff906b':native?'#86e4ce':'#ffeac4';
  function tunnel(id,points,native=false){for(const [k,col] of [[2,'#0b1a1c'],[0,color(id,native)]])shape(points,null,col,Math.max(2.4,s*1.15)+k)}
@@ -130,7 +130,7 @@ function surveyDraw(){
  for(let k=0;k<5;k++)room(9,8.4,13.63,-2.72,7.75,50+2.25*k,51.35+2.25*k,k===4?2.6:0);
  c.beginPath();c.arc(...pos(door),4,0,Math.PI*2);c.fillStyle=color(0,false);c.fill();
  const [x,y]=pos(target);c.beginPath();c.arc(x,y,9,0,Math.PI*2);c.strokeStyle='#ff906b';c.lineWidth=2;c.stroke();
- c.font='bold 13px system-ui';const label=features[focus][0],tw=c.measureText(label).width+20,lx=Math.max(tw/2+3,Math.min(w-tw/2-3,x)),ly=y>85?y-60:y+56;
+ c.font='bold 13px Inter,system-ui';const label=features[focus][0],tw=c.measureText(label).width+20,lx=Math.max(tw/2+3,Math.min(w-tw/2-3,x)),ly=y>85?y-60:y+56;
  c.beginPath();c.moveTo(x,y);c.lineTo(lx,ly);c.lineWidth=1;c.stroke();c.fillStyle='#ffb69b';c.fillRect(lx-tw/2,ly-14,tw,28);c.fillStyle='#18292d';c.fillText(label,lx,ly+5);
 }
 function choose(i){focus=(i+features.length)%features.length;const v=features[focus];put('feature',v[0]);put('where',v[1]);put('description',v[2]);[...$('places').children].forEach((el,n)=>el.setAttribute('aria-pressed',n===focus));surveyDraw()}
@@ -139,3 +139,4 @@ $('prev').onclick=()=>choose(focus-1);$('next').onclick=()=>choose(focus+1);$('f
 window.gizaDrag.connect($('survey'),(dx,dy)=>{az-=dx;tilt=Math.max(-.32,Math.min(1.15,tilt+dy));surveyDraw()});
 function switchInterior(known){$('architecture').hidden=!known;$('synthetic').hidden=known;$('known').setAttribute('aria-pressed',known);$('experiment').setAttribute('aria-pressed',!known);if(known)surveyDraw();else update()}
 $('known').onclick=()=>switchInterior(true);$('experiment').onclick=()=>switchInterior(false);window.addEventListener('resize',surveyDraw);choose(6);switchInterior(location.hash!=='#experiment');
+document.fonts.ready.then(()=>{surveyDraw();draw()});

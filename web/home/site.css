@@ -5,8 +5,8 @@
   --muted: #59615b;
   --line: #dedfd8;
   --warm: #945328;
-  --serif: Georgia, "Times New Roman", serif;
-  font: 16px/1.52 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --serif: "Source Serif 4", Georgia, serif;
+  font: 16px/1.52 Inter, system-ui, sans-serif;
   color: var(--ink);
   background: var(--paper);
   -webkit-font-smoothing: antialiased;
@@ -57,7 +57,7 @@ h1 { font-size: clamp(53px,6.1vw,90px); line-height: .985; letter-spacing: -.051
 .plate { position: relative; aspect-ratio: 1100/704 }
 .plate>svg,.plate>img { position: absolute; inset: 0; width: 100%; height: auto; overflow: visible; pointer-events: none }
 .plate img { transition: opacity .32s ease-in-out }
-.measure { position: absolute; white-space: nowrap; font: 500 clamp(12px,2.05cqw,16px)/1.1 "Helvetica Neue", Arial, sans-serif; font-variant-numeric: tabular-nums; color: #635e54; letter-spacing: .01em; background: var(--paper); padding: 3px 4px }
+.measure { position: absolute; white-space: nowrap; font: 500 clamp(12px,2.05cqw,16px)/1.1 Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums; color: #635e54; letter-spacing: .01em; background: var(--paper); padding: 3px 4px }
 .rise { top: 40%; left: 96.35%; transform: translate(-50%,-50%) }
 .length { left: 30.7%; top: 86.9%; transform: translate(-50%,-50%) rotate(10deg) }
 .lines { fill: none; stroke: #81755f; stroke-width: 1.4; stroke-dasharray: 6 6 }
@@ -80,7 +80,7 @@ figcaption { display: flex; align-items: center; gap: 9px; justify-content: cent
 .numbers a { padding: 0 9%; gap: clamp(10px,1.2vw,20px); border-right: 1px solid var(--line); white-space: nowrap; font-size: clamp(14px,1.13vw,17px); line-height: 1.25; color: #3e4a43; letter-spacing:-.01em }
 .numbers a:first-child { padding-left: 0 }
 .numbers a:last-child { border: 0; padding-right: 6px }
-.numbers strong { font: normal clamp(39px,3.7vw,54px)/1 "Times New Roman",serif; letter-spacing: -.047em; color: var(--green); font-variant-numeric: lining-nums }
+.numbers strong { font: normal clamp(39px,3.7vw,54px)/1 var(--serif); letter-spacing: -.047em; color: var(--green); font-variant-numeric: lining-nums }
 .numbers .icon { width: 16px; margin-left: auto; color: #758577; transform: rotate(-45deg) }
 .numbers a:hover { color: var(--green) }
 .numbers a:hover .icon { color: inherit; transform: translate(2px,-2px) rotate(-45deg) }

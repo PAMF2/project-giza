@@ -10,7 +10,7 @@ function diagram(s){
  const canvas=$('rig'),c=canvas.getContext('2d'),n=s.a.n;
  canvas.hidden=s.phase!=='lift';if(canvas.hidden)return;
  const r=13,top=72,bottom=280-105*s.y/H,left=152-n*r;
- c.clearRect(0,0,360,370);c.font='23px system-ui';c.fillStyle='#bfe4dc';c.fillText(`FIXED   × ${n/2}`,18,33);
+ c.clearRect(0,0,360,370);c.font='23px Inter,system-ui';c.fillStyle='#bfe4dc';c.fillText(`FIXED   × ${n/2}`,18,33);
  c.fillText(`MOVING   × ${n/2}`,18,345);c.lineWidth=5;c.strokeStyle='#ffd270';
  if(!s.cut){c.beginPath();c.moveTo(left,top-20);
  for(let j=0;j<n;j++){

@@ -2,6 +2,7 @@
 
 Usage: python search.py train   (scores the 20,000 training layouts)
        python search.py run     (the three methods, 8 cases, 3 seeds)
+       python search.py searches (after review: the two plain searches again with the tie rule, positions saved)
        python search.py more    (not in the plan: other requests to the model, and the best layouts)
 """
 import json, math, os, sys
@@ -13,6 +14,9 @@ import layout as L
 
 BUDGET, SEEDS, TRAIN = 400, 3, 5000
 STEPS = 100
+# Tie rule of the cross-entropy search: among layouts with the same score, the one drawn first in its round is kept.
+# NumPy's default sort leaves that order to the CPU it runs on. ELITE_SORT=quicksort gives the old behaviour back.
+ELITE_SORT = os.environ.get("ELITE_SORT", "stable")
 
 
 def random_layouts(rng, k, count):
@@ -38,7 +42,7 @@ def cross_entropy(pool, rng, k, rule):
     got = scores(pool, lay, rule)
     all_lay, all_got = [lay], [got]
     for _ in range(BUDGET // 50 - 1):
-        best = lay[np.argsort(-got)[:10]]
+        best = lay[np.argsort(-got, kind=ELITE_SORT)[:10]]
         mean, spread = best.mean(0), np.maximum(best.std(0), 5.0)
         lay = []
         while len(lay) < 50:
@@ -49,6 +53,17 @@ def cross_entropy(pool, rng, k, rule):
         got = scores(pool, lay, rule)
         all_lay.append(lay); all_got.append(got)
     return np.concatenate(all_lay), np.concatenate(all_got)
+
+
+def plain(pool, k, j, seed):
+    """Random search, then the cross-entropy search on the same random stream, as in the plan."""
+    rng = np.random.default_rng(1000 * k + 10 * j + seed)
+    return random_search(pool, rng, k, L.RULES[j]), cross_entropy(pool, rng, k, L.RULES[j])
+
+
+def first_best(lay, got):
+    """The first layout drawn that has the best score, at full precision."""
+    return lay[got.argmax()].astype(float).tolist()
 
 
 def schedule():
@@ -134,17 +149,40 @@ def run(pool):
             if any(r["bays"] == k and r["rule"] == name for r in rows):
                 continue
             row = {"bays": k, "rule": name, "equal spacing": int(L.score(L.equal(k), name)), "best in the training set": int(got[rule == j].max()),
-                   "random": [], "cross-entropy": [], "diffusion": [], "diffusion, mean of samples": [], "random, mean": [], "diffusion, share valid": []}
+                   "random": [], "cross-entropy": [], "diffusion": [], "diffusion, mean of samples": [], "random, mean": [], "diffusion, share valid": [],
+                   "best layouts, m": {"random": [], "cross-entropy": [], "diffusion": []}}
             for seed in range(SEEDS):
-                rng = np.random.default_rng(1000 * k + 10 * j + seed)
-                _, a = random_search(pool, rng, k, name)
-                _, b = cross_entropy(pool, rng, k, name)
-                c = scores(pool, sample_model(nets[seed], k, j, BUDGET, seed, got[rule == j].max() / 55, 0.5 if L.TAG else 2.0) if L.TAG else sample_model(nets[seed], k, j, BUDGET, seed), name)
+                (lay_a, a), (lay_b, b) = plain(pool, k, j, seed)
+                lay_c = sample_model(nets[seed], k, j, BUDGET, seed, got[rule == j].max() / 55, 0.5 if L.TAG else 2.0) if L.TAG else sample_model(nets[seed], k, j, BUDGET, seed)
+                c = scores(pool, lay_c, name)
                 row["random"].append(int(a.max())); row["cross-entropy"].append(int(b.max())); row["diffusion"].append(int(c.max()))
                 row["diffusion, mean of samples"].append(float(c.mean())); row["random, mean"].append(float(a.mean())); row["diffusion, share valid"].append(float((c > 0).mean()))
+                for label, cand, s in (("random", lay_a, a), ("cross-entropy", lay_b, b), ("diffusion", lay_c, c)):
+                    row["best layouts, m"][label].append(first_best(cand, s))
             rows.append(row)
             print(json.dumps(row), flush=True)
             json.dump(rows, open(out, "w"), indent=1)
+
+
+def searches(pool):
+    """After review. Runs the two plain searches again with the tie rule and saves the best layouts at full precision.
+    The diffusion numbers stay as stored: the model is not trained again. A stopped run resumes."""
+    out = os.path.join(L.HERE, "results%s.json" % L.TAG)
+    rows = json.load(open(out))
+    for row in rows:
+        if "best layouts, m" in row:
+            continue
+        k, j = row["bays"], L.RULES.index(row["rule"])
+        old, new, kept = row["cross-entropy"], [], {"random": [], "cross-entropy": []}
+        for seed in range(SEEDS):
+            (lay_a, a), (lay_b, b) = plain(pool, k, j, seed)
+            assert int(a.max()) == row["random"][seed] and float(a.mean()) == row["random, mean"][seed], "the random search did not repeat"
+            new.append(int(b.max()))
+            kept["random"].append(first_best(lay_a, a)); kept["cross-entropy"].append(first_best(lay_b, b))
+        row["cross-entropy"], row["cross-entropy, as submitted before the tie rule"], row["best layouts, m"] = new, old, kept
+        print(k, row["rule"], "cross-entropy", old, "->", new, flush=True)
+        with open(out, "w", newline="\n") as f:
+            json.dump(rows, f, indent=1)
 
 
 def fresh(item):
@@ -159,11 +197,16 @@ def fresh(item):
 def more(pool):
     """Not in the plan. Asks the model for the best score of its training set, and with weaker guidance. Keeps the best layouts."""
     data = np.load(os.path.join(L.HERE, "training.npz"))
-    rows = []
+    out, part = os.path.join(L.HERE, "more.json"), os.path.join(L.HERE, "more.part.json")
+    rows = json.load(open(part)) if os.path.exists(part) else []  # a stopped run resumes
     for k in (3, 4, 5, 6):
         lay, rule, got = data["lay%d" % k], data["rule%d" % k], data["got%d" % k]
+        if sum(r["bays"] == k for r in rows) == len(L.RULES):
+            continue
         nets = [train_model(k, lay, rule, got, seed) for seed in range(SEEDS)]
         for j, name in enumerate(L.RULES):
+            if any(r["bays"] == k and r["rule"] == name for r in rows):
+                continue
             top = got[rule == j].max()
             row = {"bays": k, "rule": name, "equal spacing": int(L.score(L.equal(k), name)), "best in the training set": int(top)}
             best = {"training set": (int(top), lay[rule == j][got[rule == j].argmax()])}
@@ -177,20 +220,21 @@ def more(pool):
                         best["diffusion"] = (int(c.max()), cand[c.argmax()])
                 row[label] = {"best": got_best, "mean": means, "share valid": ok}
             for seed in range(SEEDS):
-                rng = np.random.default_rng(1000 * k + 10 * j + seed)
-                for label, (cand, c) in (("random", random_search(pool, rng, k, name)), ("cross-entropy", cross_entropy(pool, rng, k, name))):
+                for label, (cand, c) in zip(("random", "cross-entropy"), plain(pool, k, j, seed)):
                     if c.max() > best.get(label, (-1,))[0]:
                         best[label] = (int(c.max()), cand[c.argmax()])
             best["equal spacing"] = (row["equal spacing"], np.array(L.equal(k)))
             labels = list(best)
             unseen = pool.map(fresh, [(best[label][1].tolist(), name) for label in labels])
-            row["best layouts"] = {label: {"score": best[label][0], "bays at m": np.round(best[label][1].astype(float), 1).tolist(),
+            row["best layouts"] = {label: {"score": best[label][0], "bays at m": best[label][1].astype(float).tolist(),
                                            "fresh runs, mean": float(np.mean(u)), "fresh runs, fewest": int(min(u))} for label, u in zip(labels, unseen)}
             rows.append(row)
             print(json.dumps(row), flush=True)
-    json.dump(rows, open(os.path.join(L.HERE, "more.json"), "w"), indent=1)
+            with open(part, "w", newline="\n") as f:
+                json.dump(rows, f, indent=1)
+    os.replace(part, out)
 
 
 if __name__ == "__main__":
     with Pool(4) as pool:
-        {"train": training_set, "run": run, "more": more}[sys.argv[1]](pool)
+        {"train": training_set, "run": run, "searches": searches, "more": more}[sys.argv[1]](pool)
