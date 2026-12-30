@@ -341,7 +341,7 @@ function chart() {
     scale = Math.min(140, 365 / row.rise, 510 / row.run),
     Y = (z) => 220 - scale * (z - (lo + hi) / 2);
   ctx.clearRect(0, 0, 820, 440);
-  ctx.font = "21px system-ui";
+  ctx.font = "21px Inter,system-ui";
   for (const [i, z] of levels.entries()) {
     const y = Y(z);
     if (y < 24 || y > 425) continue;
